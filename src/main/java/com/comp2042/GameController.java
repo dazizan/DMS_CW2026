@@ -41,6 +41,8 @@ public class GameController {
         this.stage = stage;
 
         this.obstacle = obstacle;
+        key = KeyCode.LEFT;
+        lastKey = KeyCode.LEFT;
         animation.setCycleCount(Animation.INDEFINITE);
         animation.setRate(game.getSpeed());
     }
@@ -116,9 +118,9 @@ public class GameController {
         }
 
         if (event.getCode().equals(KeyCode.ESCAPE)) {
-            MainMenuController mainMenuController = new MainMenuController();
-            mainMenuController.getViewManager().getPrimaryStage().show();
-            mainMenuController.getViewManager().getGameStage().close();
+            animation.stop();
+            Main.getViewManager().getPrimaryStage().show();
+            Main.getViewManager().getGameStage().close();
         }
     }
 
