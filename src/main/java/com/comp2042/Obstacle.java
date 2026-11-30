@@ -3,8 +3,9 @@ package com.comp2042;
 import javafx.scene.paint.Color;
 
 import java.awt.*;
+import java.util.List;
 import java.util.ArrayList;
-import java.util.Random;
+import java.util.Collections;
 
 public class Obstacle {
     private Color color = Color.BLACK;
@@ -21,15 +22,25 @@ public class Obstacle {
         if (obstacles.size() > 50) {
             return 0;
         }
-        Random rnd = new Random();
-        Point p;
-        for (int i=0; i<amount; i++) {
-            do {
-                p = new Point(rnd.nextInt(x), rnd.nextInt(y));
-            } while (coin.getPos().equals(p) || snek.getBody().contains(p) || snek.getHead().equals(p));
-            obstacles.add(p);
+        List<Point> body = snek.getBody();
+        List<Point> free = new ArrayList<>();
+        for (int i = 0; i < x; i++) {
+            for (int j = 0; j < y; j++) {
+                Point p = new Point(i, j);
+                boolean taken = obstacles.contains(p)
+                || coin.getPos().equals(p)
+                        || body.contains(p)
+                        || snek.getHead().equals(p);
+                boolean nearHead = p.distance(snek.getHead()) < 3;
+                if (!taken && !nearHead) {
+                    free.add(p);
+                }
+            }
         }
-        return amount;
+        Collections.shuffle(free);
+        int added = Math.min(amount, free.size());
+        obstacles.addAll(free.subList(0, added));
+        return added;
     }
 
     public Color getColor() {
