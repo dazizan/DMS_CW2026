@@ -46,7 +46,7 @@ public class Game {
     }
 
     public void decMaxScore(int num) {
-        this.maxScore -= (num - 1);
+        this.maxScore -= (num);
     }
 
     public int getWidth() {
@@ -60,6 +60,7 @@ public class Game {
     public void resetScore() {
         score = 0;
         scorePoints = 0;
+        maxScore = width * height - 2;
     }
 
     public Color getColor() {
