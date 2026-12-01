@@ -57,6 +57,16 @@ public class Game {
         return height;
     }
 
+    /**
+     * Returns the number of coins needed to win. Starts at width * height - 2
+     * and drops by one for every obstacle a silver coin adds
+     *
+     * @return the score at which the game is won
+     */
+    public int getMaxScore() {
+        return maxScore;
+    }
+
     public void resetScore() {
         score = 0;
         scorePoints = 0;
