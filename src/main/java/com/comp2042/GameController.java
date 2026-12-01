@@ -153,6 +153,7 @@ public class GameController {
         keyPressed = false;
         game.resetScore();
         obstacle.reset();
+        gameView.resetTurns();
 
         gameView.gameWon();
         gameView.gameOver(snek);
