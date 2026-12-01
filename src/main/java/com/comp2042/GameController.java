@@ -107,18 +107,18 @@ public class GameController {
             gameView.scoreLabel.setText("Score: " + game.getScorePoints());
         }
 
-        if (event.getCode().equals(KeyCode.PLUS)) {
+        KeyCode code = event.getCode();
+        if (code == KeyCode.PLUS || code == KeyCode.EQUALS || code == KeyCode.ADD) {
             gameView.scaleToFullscreen(true, stage, obstacle, snek, coin);
             gameView.gameOverLabel.setStyle("-fx-font-size: 50;");
             gameView.gameWonLabel.setStyle("-fx-font-size: 50;");
             gameView.scoreLabel.setStyle("-fx-font-size: 35;");
         }
-
-        if (event.getCode().equals(KeyCode.MINUS)) {
-            gameView.scaleToFullscreen(false, stage, obstacle, snek, coin);
-            gameView.gameOverLabel.setStyle("-fx-font-size: 15;");
-            gameView.gameWonLabel.setStyle("-fx-font-size: 15;");
-            gameView.scoreLabel.setStyle("-fx-font-size: 15;");
+            if(code == KeyCode.MINUS || code == KeyCode.SUBTRACT) {
+                gameView.scaleToFullscreen(false, stage, obstacle, snek, coin);
+                gameView.gameOverLabel.setStyle("-fx-font-size: 15;");
+                gameView.gameWonLabel.setStyle("-fx-font-size: 15;");
+                gameView.scoreLabel.setStyle("-fx-font-size: 15;");
         }
 
         if (event.getCode().equals(KeyCode.ESCAPE)) {
