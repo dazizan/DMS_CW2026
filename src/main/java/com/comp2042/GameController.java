@@ -5,12 +5,9 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import java.io.File;
 import java.util.Random;
 
 public class GameController {
@@ -19,7 +16,9 @@ public class GameController {
     private GameView gameView;
     private Game game;
     private Stage stage;
-    private String coinSoundPath = "resources/views/res/coinSound.wav";
+    private final AudioClip coinSound = new AudioClip(
+            getClass().getResource("/resources/views/res/coinSound.wav").toExternalForm());
+
     private Obstacle obstacle;
 
     public static KeyCode key = KeyCode.LEFT;
@@ -176,6 +175,7 @@ public class GameController {
             snek.ignoreBorders(true);
         }
         game.addPoints(coin.getPoints());
+        coinSound.play();
     }
 
     private void newCoin() {
