@@ -1,5 +1,7 @@
 package com.comp2042.model;
 
+import java.util.Objects;
+
 public class Game {
     private int width;
     private int height;
@@ -11,17 +13,10 @@ public class Game {
     private boolean powerUp;
     private boolean noBorder;
 
-    public Game(int x, int y, boolean powerUp, char difficulty) {
-        if (difficulty == 'E') {
-            speed = 8.5;
-            noBorder = true;
-        } else if (difficulty == 'N') {
-            speed = 8.5;
-            noBorder = false;
-        } else if (difficulty == 'H') {
-            speed = 13;
-            noBorder = false;
-        }
+    public Game(int x, int y, boolean powerUp, Difficulty difficulty) {
+        Objects.requireNonNull(difficulty, "difficulty");
+        speed = difficulty.getSpeed();
+        noBorder = difficulty.isWrapAround();
         this.powerUp = powerUp;
         width = x;
         height = y;

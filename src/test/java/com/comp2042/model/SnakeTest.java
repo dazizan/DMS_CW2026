@@ -8,6 +8,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.awt.Point;
 
+import static com.comp2042.model.Direction.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -32,8 +33,8 @@ class SnakeTest {
 
     // Without ateCoin the tail is never trimmed, so the snake grows on every
     // move. That is a quick way to make a long snake for the collision tests.
-    private static void moveAll(Snake snake, String moves) {
-        for (char dir : moves.toCharArray()) {
+    private static void moveAll(Snake snake, Direction... moves) {
+        for (Direction dir : moves) {
             snake.move(dir);
         }
     }
@@ -41,8 +42,8 @@ class SnakeTest {
     // ----- Normal cases -----
 
     @ParameterizedTest(name = "{0} moves the head to ({1}, {2})")
-    @CsvSource({"U, 2, 1", "D, 2, 3", "L, 1, 2", "R, 3, 2"})
-    void movesOneCellPerTick(char dir, int x, int y) {
+    @CsvSource({"UP, 2, 1", "DOWN, 2, 3", "LEFT, 1, 2", "RIGHT, 3, 2"})
+    void movesOneCellPerTick(Direction dir, int x, int y) {
         Snake snake = newSnake(false);
         snake.move(dir);
         assertEquals(new Point(x, y), snake.getHead());
@@ -53,11 +54,11 @@ class SnakeTest {
     @DisplayName("Grows by one on a coin and keeps its length otherwise")
     void growsOnlyOnCoin() {
         Snake snake = newSnake(false);
-        snake.move('L');                                    // head (1, 2)
+        snake.move(LEFT);                                   // head (1, 2)
         assertFalse(snake.ateCoin(new Point(4, 4)));        // missed: tail trimmed
         assertEquals(1, snake.getBody().size());
 
-        snake.move('L');                                    // head (0, 2)
+        snake.move(LEFT);                                   // head (0, 2)
         assertTrue(snake.ateCoin(new Point(0, 2)));         // eaten: tail kept
         assertEquals(2, snake.getBody().size());
     }
@@ -65,10 +66,10 @@ class SnakeTest {
     // ----- Edge cases -----
 
     @ParameterizedTest(name = "wrapping {0} ends at ({1}, {2})")
-    @CsvSource({"U, 2, 4", "D, 2, 0", "L, 4, 2", "R, 0, 2"})
-    void wrapsAtEveryEdge(char dir, int x, int y) {
+    @CsvSource({"UP, 2, 4", "DOWN, 2, 0", "LEFT, 4, 2", "RIGHT, 0, 2"})
+    void wrapsAtEveryEdge(Direction dir, int x, int y) {
         Snake snake = newSnake(true);
-        moveAll(snake, String.valueOf(dir).repeat(3));
+        moveAll(snake, dir, dir, dir);
         assertEquals(new Point(x, y), snake.getHead());
         assertFalse(snake.getDead());
     }
@@ -77,7 +78,7 @@ class SnakeTest {
     @DisplayName("May move into the cell its tail is leaving")
     void mayEnterOwnTailCell() {
         Snake snake = newSnake(false);
-        moveAll(snake, "LURRD");                            // loops back onto the tail at (3, 2)
+        moveAll(snake, LEFT, UP, RIGHT, RIGHT, DOWN);
         assertEquals(new Point(3, 2), snake.getHead());
         assertFalse(snake.getDead());
     }
@@ -88,7 +89,7 @@ class SnakeTest {
     @DisplayName("Dies at a wall when wrapping is off, and stays inside the grid")
     void diesAtWall() {
         Snake snake = newSnake(false);
-        moveAll(snake, "LLL");
+        moveAll(snake, LEFT, LEFT, LEFT);
         assertTrue(snake.getDead());
         assertEquals(new Point(0, 2), snake.getHead());
     }
@@ -98,7 +99,7 @@ class SnakeTest {
     void diesOnObstacle() {
         obstacle.add(new Point(1, 2));
         Snake snake = newSnake(false);
-        snake.move('L');
+        snake.move(LEFT);
         assertTrue(snake.getDead());
         assertEquals(new Point(2, 2), snake.getHead());
     }
@@ -108,7 +109,7 @@ class SnakeTest {
     void diesOnObstacleAfterWrap() {
         obstacle.add(new Point(4, 2));
         Snake snake = newSnake(true);
-        moveAll(snake, "LLL");                              // (1,2), (0,2), then wraps to (4,2)
+        moveAll(snake, LEFT, LEFT, LEFT);
         assertTrue(snake.getDead());
         assertEquals(new Point(0, 2), snake.getHead());     // not left inside the obstacle
     }
@@ -117,7 +118,7 @@ class SnakeTest {
     @DisplayName("Dies when the head runs into its own body")
     void diesHittingItself() {
         Snake snake = newSnake(false);
-        moveAll(snake, "LLURD");                            // turns back into (1, 2)
+        moveAll(snake, LEFT, LEFT, UP, RIGHT, DOWN);
         assertTrue(snake.getDead());
     }
 }
