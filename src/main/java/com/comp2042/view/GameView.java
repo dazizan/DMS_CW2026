@@ -93,6 +93,14 @@ public class GameView {
 
         if (fullScreen && !fullsize){
             fullScale = Math.min(heightScale, widthScale);
+            gridCanvas.setWidth(initX * fullScale);
+            gridCanvas.setHeight(initY * fullScale);
+            fullsize = true;
+        }   else if (!fullScreen){
+            fullScale = 1;
+            gridCanvas.setWidth(initX);
+            gridCanvas.setHeight(initY);
+            fullsize = false;
         }
 
         gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
