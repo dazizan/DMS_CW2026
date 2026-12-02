@@ -1,7 +1,6 @@
 package com.comp2042.model;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,7 +23,7 @@ class GameTest {
 
     @BeforeEach
     void setUp() {
-        game = new Game(WIDTH, HEIGHT, true, 'N');
+        game = new Game(WIDTH, HEIGHT, true, Difficulty.NORMAL);
     }
 
     // ----- Normal cases -----
@@ -44,8 +43,8 @@ class GameTest {
     }
 
     @ParameterizedTest(name = "difficulty {0}: speed {1}, wrap-around {2}")
-    @CsvSource({"E, 8.5, true", "N, 8.5, false", "H, 13, false"})
-    void difficultySetsSpeedAndBorders(char difficulty, double speed, boolean noBorder) {
+    @CsvSource({"EASY, 8.5, true", "NORMAL, 8.5, false", "HARD, 13, false"})
+    void difficultySetsSpeedAndBorders(Difficulty difficulty, double speed, boolean noBorder) {
         Game g = new Game(WIDTH, HEIGHT, true, difficulty);
         assertEquals(speed, g.getSpeed());
         assertEquals(noBorder, g.isNoBorder());
@@ -56,7 +55,7 @@ class GameTest {
     @Test
     @DisplayName("Not won one coin short; won at exactly maxScore")
     void gameWonOnlyAtExactlyMaxScore() {
-        Game small = new Game(3, 3, true, 'N');   // 9 cells - 2 = 7 to win
+        Game small = new Game(3, 3, true, Difficulty.NORMAL);   // 9 cells - 2 = 7 to win
         for (int i = 0; i < 6; i++) {
             small.incScore();
         }
@@ -68,8 +67,8 @@ class GameTest {
     @Test
     @DisplayName("Multiplier is 20 up to 50 rows and 10 above")
     void multiplierBoundaryAt50Rows() {
-        assertEquals(20.0, new Game(20, 50, true, 'N').getMultiplier());
-        assertEquals(10.0, new Game(20, 51, true, 'N').getMultiplier());
+        assertEquals(20.0, new Game(20, 50, true, Difficulty.NORMAL).getMultiplier());
+        assertEquals(10.0, new Game(20, 51, true, Difficulty.NORMAL).getMultiplier());
     }
 
     // ----- Regression tests for B1 (silver coin penalty) -----
@@ -92,7 +91,7 @@ class GameTest {
     @Test
     @DisplayName("B1: after a penalty the game is won at the lower target")
     void gameWonAtReducedTarget() {
-        Game small = new Game(3, 3, true, 'N');   // 7 to win
+        Game small = new Game(3, 3, true, Difficulty.NORMAL);   // 7 to win
         small.decMaxScore(2);                     // 2 obstacles -> 5 to win
         for (int i = 0; i < 5; i++) {
             small.incScore();
@@ -115,10 +114,12 @@ class GameTest {
 
     // ----- Error cases -----
 
+    // An unknown difficulty such as 'X' can no longer be written: the enum only
+    // has EASY, NORMAL and HARD, so the compiler rejects anything else.
+    // The one bad value left is null, and Game refuses it straight away.
     @Test
-    @Disabled("Fails today: an unknown difficulty leaves speed at 0. Enable in R6 (Difficulty enum).")
-    @DisplayName("An unknown difficulty is rejected")
-    void unknownDifficultyIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> new Game(WIDTH, HEIGHT, true, 'X'));
+    @DisplayName("A missing difficulty is rejected")
+    void missingDifficultyIsRejected() {
+        assertThrows(NullPointerException.class, () -> new Game(WIDTH, HEIGHT, true, null));
     }
 }
