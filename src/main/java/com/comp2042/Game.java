@@ -6,10 +6,10 @@ public class Game {
     private Color color = Color.web("feffe4");
     private int width;
     private int height;
-    private int score;
+    private int coinsEaten;
     private int maxScore;
     private double multiplier;
-    private int scorePoints;
+    private int points;
     private double speed;
     private boolean powerUp;
     private boolean noBorder;
@@ -29,7 +29,6 @@ public class Game {
         width = x;
         height = y;
         maxScore = x * y - 2;
-        this.powerUp = powerUp;
         if (height > 50) {
             multiplier = 10;
         } else {
@@ -38,11 +37,11 @@ public class Game {
     }
 
     public boolean gameWon() {
-        return score == maxScore;
+        return coinsEaten == maxScore;
     }
 
     public void incScore() {
-        score++;
+        coinsEaten++;
     }
 
     public void decMaxScore(int num) {
@@ -68,8 +67,8 @@ public class Game {
     }
 
     public void resetScore() {
-        score = 0;
-        scorePoints = 0;
+        coinsEaten = 0;
+        points = 0;
         maxScore = width * height - 2;
     }
 
@@ -82,11 +81,11 @@ public class Game {
     }
 
     public void addPoints(int n) {
-        scorePoints += n;
+        points += n;
     }
 
     public int getScorePoints() {
-        return scorePoints;
+        return points;
     }
 
     public boolean isPowerUp() {
