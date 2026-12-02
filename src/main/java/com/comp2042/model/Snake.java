@@ -3,6 +3,12 @@ package com.comp2042.model;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * The snake's head and body on the grid. Each tick it moves one cell in a
+ * {@link Direction}, then either wraps around or dies at a wall, and dies if
+ * it runs into an obstacle or its own body. It grows by keeping its tail
+ * when it eats a coin.
+ */
 public class Snake {
     private boolean dead = false;
     private final Point head = new Point();
@@ -14,6 +20,14 @@ public class Snake {
     private Obstacle obstacle;
     private Direction direction = Direction.LEFT;
 
+    /**
+     * Places a two-cell snake in the middle of the grid, facing left.
+     *
+     * @param x        grid width in cells
+     * @param y        grid height in cells
+     * @param noBorder true if the snake wraps around the edges instead of dying
+     * @param obstacle the obstacles the snake can crash into
+     */
     public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
         this.obstacle = obstacle;
         this.noBorder = noBorder;
@@ -23,6 +37,14 @@ public class Snake {
         this.gy = y;
     }
 
+    /**
+     * Moves the head one cell. At a wall the snake wraps or dies; it also
+     * dies on an obstacle, checked after any wrap (bug B3), or on its own
+     * body. The body grows by one here, and ateCoin trims it again when no
+     * coin was eaten.
+     *
+     * @param dir direction to move in
+     */
     public void move(Direction dir) {
         body.add(new Point(head));
         Point previous = new Point(head);
@@ -50,6 +72,12 @@ public class Snake {
 
 
 
+    /**
+     * Returns the rotation for a straight body sprite.
+     *
+     * @param bodyCount index of the segment in the body list
+     * @return 270 if the segment lies horizontally, otherwise 0
+     */
     public int getBodyDir(int bodyCount) {
         if (bodyCount == 0) {
             return 0;
@@ -60,6 +88,13 @@ public class Snake {
         }
     }
 
+    /**
+     * Checks whether the head is on the coin. If it isn't, the tail is
+     * trimmed so the snake keeps its length; if it is, the snake grows by one.
+     *
+     * @param coinPos the coin's cell
+     * @return true if the head is on the coin
+     */
     public boolean ateCoin(Point coinPos) {
         if (!head.equals(coinPos)) {
             body.remove(0);
@@ -71,26 +106,46 @@ public class Snake {
         return head.getX() < 0 || head.getY() < 0 || head.getX() >= gx || head.getY() >= gy;
     }
 
+    /**
+     * @return true if the head is on one of the body's cells
+     */
     public boolean hitSelf() {
         return body.contains(head);
     }
 
+    /**
+     * @return a copy of the body cells, tail first; changing it doesn't move the snake
+     */
     public ArrayList<Point> getBody() {
         return new ArrayList<>(body);
     }
 
+    /**
+     * @return a copy of the head's cell
+     */
     public Point getHead() {
         return new Point(head);
     }
 
+    /**
+     * @return true once the snake has crashed
+     */
     public boolean getDead() {
         return dead;
     }
 
+    /**
+     * Turns wrapping on or off for this snake, used by the blue coin.
+     *
+     * @param ign true to pass through walls until the next coin
+     */
     public void ignoreBorders(boolean ign) {
         ignoreBorders = ign;
     }
 
+    /**
+     * @return the direction of the last move
+     */
     public Direction getDirection() {
         return direction;
     }

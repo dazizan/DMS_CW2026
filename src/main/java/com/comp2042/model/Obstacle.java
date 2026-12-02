@@ -6,16 +6,38 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
+/**
+ * The blocked cells on the board. Silver coins add them in batches; new
+ * obstacles never land on the snake, the coin, an existing obstacle, or
+ * within two cells of the snake's head.
+ */
 public class Obstacle {
     private ArrayList<Point> obstacles = new ArrayList<>();
     private int x;
     private int y;
 
+    /**
+     * Creates an empty set of obstacles for a grid of the given size.
+     *
+     * @param x grid width in cells
+     * @param y grid height in cells
+     */
     public Obstacle(int x, int y) {
        this.x = x;
        this.y = y;
     }
 
+    /**
+     * Adds up to {@code amount} obstacles on random free cells. A cell is
+     * free if it holds no obstacle, snake or coin and is at least 3 cells
+     * from the head, so new obstacles never overlap or trap the snake (bug
+     * B2). Adds nothing once there are more than 50.
+     *
+     * @param snake  the snake to keep clear of
+     * @param coin   the coin to keep clear of
+     * @param amount how many obstacles to try to add
+     * @return the number actually added, which may be fewer (PR #3)
+     */
     public int newObstacles(Snake snake, Coin coin, int amount) {
         if (obstacles.size() > 50) {
             return 0;
@@ -52,10 +74,16 @@ public class Obstacle {
         }
     }
 
+    /**
+     * @return the blocked cells
+     */
     public ArrayList<Point> getObstacles() {
         return obstacles;
     }
 
+    /**
+     * Removes every obstacle, used when a new round starts.
+     */
     public void reset() {
         obstacles.clear();
     }
