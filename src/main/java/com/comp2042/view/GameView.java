@@ -11,6 +11,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -19,7 +20,16 @@ import javafx.stage.Stage;
 
 import java.awt.*;
 
+
 public class GameView {
+
+    private static final Color BACKGROUND = Color.web("feffe4");
+    private static final Color OBSTACLE_COLOR = Color.BLACK;
+
+    private final ImageView headView = new ImageView(Assets.sprite("snakehead.png"));
+    private final ImageView bodyView = new ImageView(Assets.sprite("snakebody.png"));
+    private final ImageView turnView = new ImageView(Assets.sprite("snaketurnleft.png"));
+    private final ImageView tailView = new ImageView(Assets.sprite("snaketail.png"));
 
     public Canvas gridCanvas;
     public GraphicsContext gc;
@@ -91,10 +101,10 @@ public class GameView {
     }
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
-        gc.setFill(game.getColor());
+        gc.setFill(BACKGROUND);
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
-        gc.drawImage(coin.getImage(), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
+        gc.drawImage(Assets.sprite(coin.getSpriteName()), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
 
         int bodyIndex = 0;
         for (Point point : snake.getBody()) {
@@ -104,27 +114,27 @@ public class GameView {
 
         drawHead(snake);
 
-        gc.setFill(obstacle.getColor());
+        gc.setFill(OBSTACLE_COLOR);
         for (Point point : obstacle.getObstacles()) {
             gc.fillRect(point.x * game.getMultiplier() * fullScale, point.y * game.getMultiplier() * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
         }
     }
 
     private void drawHead(Snake snake) {
-        snake.getImageViewHead().setRotate(snake.getSnakeDir());
+        headView.setRotate(snake.getSnakeDir());
         SnapshotParameters params = new SnapshotParameters();
         params.setFill(Color.TRANSPARENT);
-        Image rotatedImage = snake.getImageViewHead().snapshot(params, null);
+        Image rotatedImage = headView.snapshot(params, null);
         gc.drawImage(rotatedImage, (snake.getHead().x * game.getMultiplier()) * fullScale, (snake.getHead().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
     }
 
     private void drawBody(Snake snake, Point point, int index) {
         Image rotatedImage;
         if (snake.getBody().size() <= 1) {
-            snake.getImageViewTail().setRotate(snake.getSnakeDir());
+            tailView.setRotate(snake.getSnakeDir());
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
-            rotatedImage = snake.getImageViewTail().snapshot(params, null);
+            rotatedImage = tailView.snapshot(params, null);
         } else if (index == 0) {
             int rotateTail;
             if (snake.getBody().get(1).getX() == snake.getBody().get(0).getX() && snake.getBody().get(1).getY() == snake.getBody().get(0).getY() - 1) {
@@ -136,20 +146,20 @@ public class GameView {
             } else {
                 rotateTail = 90;
             }
-            snake.getImageViewTail().setRotate(rotateTail);
+            tailView.setRotate(rotateTail);
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
-            rotatedImage = snake.getImageViewTail().snapshot(params, null);
+            rotatedImage = tailView.snapshot(params, null);
         } else if (index > 0 && (turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()] != 0)) {
-            snake.getImageViewTurn().setRotate(90 * turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()]);
+            turnView.setRotate(90 * turnArray[(int) snake.getBody().get(index).getX()][(int) snake.getBody().get(index).getY()]);
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
-            rotatedImage = snake.getImageViewTurn().snapshot(params, null);
+            rotatedImage = turnView.snapshot(params, null);
         } else {
-            snake.getImageViewBody().setRotate(snake.getBodyDir(index));
+            bodyView.setRotate(snake.getBodyDir(index));
             SnapshotParameters params = new SnapshotParameters();
             params.setFill(Color.TRANSPARENT);
-            rotatedImage = snake.getImageViewBody().snapshot(params, null);
+            rotatedImage = bodyView.snapshot(params, null);
         }
 
         if (turnArray[(int) snake.getBody().get(0).getX()][(int) snake.getBody().get(0).getY()] != 0) {
