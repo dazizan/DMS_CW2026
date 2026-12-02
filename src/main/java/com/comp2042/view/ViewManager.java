@@ -8,6 +8,10 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Owns the game's two windows, the main menu and the game itself, and
+ * switches between them. The main menu is loaded from MainMenu.fxml.
+ */
 public class ViewManager {
 
     private Stage primaryStage = new Stage();
@@ -17,9 +21,15 @@ public class ViewManager {
 
     private final Image snakeLogo = Assets.sprite("SnakeLogoWhite.png");
 
+    /**
+     * Creates the manager; call {@link #initializeMainMenu()} to show the menu.
+     */
     public ViewManager() {
     }
 
+    /**
+     * Loads MainMenu.fxml into the primary window and shows it.
+     */
     public void initializeMainMenu() {
         try {
             FXMLLoader loader = new FXMLLoader();
@@ -38,10 +48,16 @@ public class ViewManager {
         primaryStage.show();
     }
 
+    /**
+     * @return the main menu window
+     */
     public Stage getPrimaryStage() {
         return primaryStage;
     }
 
+    /**
+     * Creates a fresh, non-resizable game window with the game's title and icon.
+     */
     public void initGameStage() {
         gameStage = new Stage();
         gameStage.setTitle("Snake Game");
@@ -49,6 +65,9 @@ public class ViewManager {
         gameStage.setResizable(false);
     }
 
+    /**
+     * @return the game window, or null before {@link #initGameStage()} is called
+     */
     public Stage getGameStage() {
         return gameStage;
     }
