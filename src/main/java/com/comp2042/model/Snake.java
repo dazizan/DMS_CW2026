@@ -12,7 +12,7 @@ public class Snake {
     private boolean ignoreBorders = false;
     private boolean noBorder;
     private Obstacle obstacle;
-    private int snakeDir = 270;
+    private Direction direction = Direction.LEFT;
 
     public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
         this.obstacle = obstacle;
@@ -23,38 +23,31 @@ public class Snake {
         this.gy = y;
     }
 
-    public void move(char dir) {
+    public void move(Direction dir) {
         body.add(new Point(head));
         Point previous = new Point(head);
-        switch (dir) {
-            case 'U': snakeDir = 0;     head.translate(0, -1);
-            break;
-            case 'D': snakeDir = 180;   head.translate(0, 1);
-            break;
-            case 'L': snakeDir = 270;   head.translate(-1, 0);
-            break;
-            case 'R': snakeDir = 90;   head.translate(1, 0);
-            break;
-    }
+        direction = dir;
+        head.translate(dir.getDx(), dir.getDy());
 
-    if (borderControl()) {
-        if (ignoreBorders || noBorder) {
-        head.setLocation(Math.floorMod(head.x, gx),
-                Math.floorMod(head.y, gy));
-        }   else {
+        if (borderControl()) {
+            if (ignoreBorders || noBorder) {
+                head.setLocation(Math.floorMod(head.x, gx), Math.floorMod(head.y, gy));
+            } else {
+                head.setLocation(previous);
+                dead = true;
+            }
+        }
+        if (!dead && obstacle.getObstacles().contains(head)) {
             head.setLocation(previous);
             dead = true;
         }
-    }
-    if (!dead && obstacle.getObstacles().contains(head)) {
-        head.setLocation(previous);
-        dead = true;
-    }
 
-    if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
+        if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
             dead = true;
         }
     }
+
+
 
 
     public int getBodyDir(int bodyCount) {
@@ -98,7 +91,7 @@ public class Snake {
         ignoreBorders = ign;
     }
 
-    public int getSnakeDir() {
-        return snakeDir;
+    public Direction getDirection() {
+        return direction;
     }
 }
