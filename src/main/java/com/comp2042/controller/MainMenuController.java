@@ -12,13 +12,14 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import com.comp2042.model.Difficulty;
 
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
     private static final boolean POWER_UP = true;
-    private static final char DIFFICULTY = 'N';
+    private static final Difficulty DIFFICULTY = Difficulty.NORMAL;
 
     private Scene gameScene;
 
