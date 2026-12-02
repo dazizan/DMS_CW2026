@@ -18,11 +18,11 @@ public class Obstacle {
        this.y = y;
     }
 
-    public int newObstacles(Snake snek, Coin coin, int amount) {
+    public int newObstacles(Snake snake, Coin coin, int amount) {
         if (obstacles.size() > 50) {
             return 0;
         }
-        List<Point> body = snek.getBody();
+        List<Point> body = snake.getBody();
         List<Point> free = new ArrayList<>();
         for (int i = 0; i < x; i++) {
             for (int j = 0; j < y; j++) {
@@ -30,8 +30,8 @@ public class Obstacle {
                 boolean taken = obstacles.contains(p)
                 || coin.getPos().equals(p)
                         || body.contains(p)
-                        || snek.getHead().equals(p);
-                boolean nearHead = p.distance(snek.getHead()) < 3;
+                        || snake.getHead().equals(p);
+                boolean nearHead = p.distance(snake.getHead()) < 3;
                 if (!taken && !nearHead) {
                     free.add(p);
                 }
