@@ -60,7 +60,7 @@ public class GameController {
                 snake.move('D');
             }
 
-            if (!snake.getDead() && snake.ateCoin(coin)) {
+            if (!snake.getDead() && snake.ateCoin(coin.getPos())) {
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {

@@ -1,15 +1,12 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coin.Coin;
-import javafx.scene.paint.Color;
-
 import java.awt.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
 public class Obstacle {
-    private Color color = Color.BLACK;
     private ArrayList<Point> obstacles = new ArrayList<>();
     private int x;
     private int y;
@@ -44,8 +41,15 @@ public class Obstacle {
         return added;
     }
 
-    public Color getColor() {
-        return color;
+    /**
+     * Places one obstacle on a chosen cell. Tests use it now; level layouts can use it later.
+     *
+     * @param cell the grid cell to block
+     */
+    public void add(Point cell) {
+        if (!obstacles.contains(cell)) {
+            obstacles.add(new Point(cell));
+        }
     }
 
     public ArrayList<Point> getObstacles() {
