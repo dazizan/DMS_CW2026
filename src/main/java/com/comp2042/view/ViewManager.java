@@ -1,4 +1,4 @@
-package com.comp2042;
+package com.comp2042.view;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -15,7 +15,7 @@ public class ViewManager {
 
     private Stage gameStage;
 
-    private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
+    private Image snakeLogo = new Image("com/comp2042/views/res/SnakeLogoWhite.png");
 
     public ViewManager() {
     }
@@ -23,7 +23,7 @@ public class ViewManager {
     public void initializeMainMenu() {
         try {
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(Main.class.getResource("/resources/views/MainMenu.fxml"));
+            loader.setLocation(ViewManager.class.getResource("/com/comp2042/views/MainMenu.fxml"));
             root = loader.load();
         } catch (IOException exception) {
             exception.printStackTrace();
