@@ -7,13 +7,17 @@ import com.comp2042.model.Snake;
 import com.comp2042.model.coin.Coin;
 import com.comp2042.view.GameView;
 import com.comp2042.view.ViewManager;
+import com.comp2042.model.Difficulty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import com.comp2042.model.Difficulty;
 
+/**
+ * Controller for the main menu. Its Start button builds a new game with the
+ * model, view and controller wired together, and opens it in the game window.
+ */
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
@@ -25,6 +29,10 @@ public class MainMenuController {
 
     private ViewManager viewManager = Main.getViewManager();
 
+    /**
+     * Called by the Start button. Opens a new game window, builds a game in
+     * it, and hides the main menu.
+     */
     public void handleStart() {
         viewManager.initGameStage();
 
