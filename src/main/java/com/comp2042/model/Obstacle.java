@@ -41,6 +41,17 @@ public class Obstacle {
         return added;
     }
 
+    /**
+     * Places one obstacle on a chosen cell. Tests use it now; level layouts can use it later.
+     *
+     * @param cell the grid cell to block
+     */
+    public void add(Point cell) {
+        if (!obstacles.contains(cell)) {
+            obstacles.add(new Point(cell));
+        }
+    }
+
     public ArrayList<Point> getObstacles() {
         return obstacles;
     }
