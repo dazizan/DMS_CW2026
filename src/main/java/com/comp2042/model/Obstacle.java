@@ -1,15 +1,12 @@
 package com.comp2042.model;
 
 import com.comp2042.model.coin.Coin;
-import javafx.scene.paint.Color;
-
 import java.awt.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
 public class Obstacle {
-    private Color color = Color.BLACK;
     private ArrayList<Point> obstacles = new ArrayList<>();
     private int x;
     private int y;
@@ -42,10 +39,6 @@ public class Obstacle {
         int added = Math.min(amount, free.size());
         obstacles.addAll(free.subList(0, added));
         return added;
-    }
-
-    public Color getColor() {
-        return color;
     }
 
     public ArrayList<Point> getObstacles() {

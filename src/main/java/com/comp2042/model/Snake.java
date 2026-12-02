@@ -1,9 +1,5 @@
 package com.comp2042.model;
 
-import com.comp2042.model.coin.Coin;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
 import java.awt.*;
 import java.util.ArrayList;
 
@@ -16,14 +12,6 @@ public class Snake {
     private boolean ignoreBorders = false;
     private boolean noBorder;
     private Obstacle obstacle;
-    private Image imgInputHead = new Image("com/comp2042/views/res/snakehead.png");
-    private ImageView imageHead = new ImageView(imgInputHead);
-    private Image imgInputBody = new Image("com/comp2042/views/res/snakebody.png");
-    private ImageView imageBody = new ImageView(imgInputBody);
-    private Image imgInputTurn = new Image("com/comp2042/views/res/snaketurnleft.png");
-    private ImageView imageTurn = new ImageView(imgInputTurn);
-    private Image imgInputTail = new Image("com/comp2042/views/res/snaketail.png");
-    private ImageView imageTail = new ImageView(imgInputTail);
     private int snakeDir = 270;
 
     public Snake(int x, int y, boolean noBorder, Obstacle obstacle) {
@@ -79,11 +67,11 @@ public class Snake {
         }
     }
 
-    public boolean ateCoin(Coin coin) {
-        if (!head.equals(coin.getPos())) {
+    public boolean ateCoin(Point coinPos) {
+        if (!head.equals(coinPos)) {
             body.remove(0);
         }
-        return head.equals(coin.getPos());
+        return head.equals(coinPos);
     }
 
     private boolean borderControl() {
@@ -110,23 +98,7 @@ public class Snake {
         ignoreBorders = ign;
     }
 
-    public ImageView getImageViewHead() {
-        return imageHead;
-    }
-
-    public ImageView getImageViewBody() {
-        return imageBody;
-    }
-
-    public ImageView getImageViewTurn() {
-        return imageTurn;
-    }
-
     public int getSnakeDir() {
         return snakeDir;
-    }
-
-    public ImageView getImageViewTail() {
-        return imageTail;
     }
 }

@@ -15,7 +15,7 @@ public class ViewManager {
 
     private Stage gameStage;
 
-    private Image snakeLogo = new Image("com/comp2042/views/res/SnakeLogoWhite.png");
+    private final Image snakeLogo = Assets.sprite("SnakeLogoWhite.png");
 
     public ViewManager() {
     }
