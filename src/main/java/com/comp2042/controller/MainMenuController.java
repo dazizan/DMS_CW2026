@@ -43,19 +43,25 @@ public class MainMenuController {
 
     /**
      * Called by the Start button. Opens a new game window, builds a game in
-     * it, and hides the main menu.
+     * it, and hides the main menu. The game opens zoomed in if the menu was.
      */
     public void handleStart() {
+        // Read it before hideMainMenu(), which zooms the menu out
+        boolean zoomedIn = viewManager.isMenuZoomedIn();
         viewManager.initGameStage();
 
         Stage gameStage = viewManager.getGameStage();
-        launchSnake(gameStage);
+        GameController controller = launchSnake(gameStage);
         gameStage.setScene(gameScene);
-        viewManager.getPrimaryStage().close();
+        if (zoomedIn) {
+            controller.setZoomedIn(true);
+        }
+        viewManager.hideMainMenu();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage) {
+    // Builds one game in the game window and returns its controller
+    private GameController launchSnake(Stage gameStage) {
         Game game = new Game(X_VALUE, Y_VALUE, powerUps, difficulty);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
@@ -71,6 +77,8 @@ public class MainMenuController {
 
         gameView.makeScene(gameScene, snake, coin, obstacle);
         gameView.addTo(gamePane);
+
+        return controller;
     }
 
 

@@ -107,10 +107,10 @@ public class GameController {
             KeyCode code = event.getCode();
 
             if (code == KeyCode.PLUS || code == KeyCode.EQUALS || code == KeyCode.ADD) {
-                gameView.scaleToFullscreen(true, stage, obstacle, snake, coin);
+                setZoomedIn(true);
             }
             if (code == KeyCode.MINUS || code == KeyCode.SUBTRACT) {
-                gameView.scaleToFullscreen(false, stage, obstacle, snake, coin);
+                setZoomedIn(false);
             }
 
             if (code == KeyCode.P || code == KeyCode.ESCAPE) {
@@ -132,6 +132,17 @@ public class GameController {
                 keyPressed = true;
                 gameView.turnDir(snake, lastDirection, direction);
             }
+    }
+
+
+    /**
+     * Zooms the game in or out, as the + and - keys do. Zoomed in, the
+     * window is fullscreen and the board grows to fit the screen.
+     *
+     * @param zoomedIn true to zoom in, false to zoom out
+     */
+    public void setZoomedIn(boolean zoomedIn) {
+        gameView.scaleToFullscreen(zoomedIn, stage, obstacle, snake, coin);
     }
 
     /**
@@ -198,9 +209,11 @@ public class GameController {
 
     private void backToMenu() {
         animation.stop();
+        // Read it before leaving fullscreen, so the menu can open the same way
+        boolean zoomedIn = stage.isFullScreen();
         stage.setFullScreen(false);
         stage.close();
-        Main.getViewManager().showMainMenu();
+        Main.getViewManager().showMainMenu(zoomedIn);
     }
 
     private void powerCoin() {
