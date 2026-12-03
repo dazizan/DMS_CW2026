@@ -2,6 +2,7 @@ package com.comp2042.model.coin;
 
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
+import com.comp2042.model.GameContext;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,16 @@ public class Coin {
     public int getPoints() {
         int points = 5;
         return points;
+    }
+
+    /**
+     * Applies what eating this coin does. A plain coin only scores its points.
+     * Power-up coins override this to add their own effect
+     *
+     * @param ctx the game state the coin may change
+     */
+    public void applyEffect(GameContext ctx) {
+        ctx.game().addPoints(getPoints());
     }
 
     /**
