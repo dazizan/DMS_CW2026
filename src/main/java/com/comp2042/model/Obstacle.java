@@ -12,9 +12,9 @@ import java.util.Collections;
  * within two cells of the snake's head.
  */
 public class Obstacle {
-    private ArrayList<Point> obstacles = new ArrayList<>();
-    private int x;
-    private int y;
+    private final List<Point> obstacles = new ArrayList<>();
+    private final int x;
+    private final int y;
 
     /**
      * Creates an empty set of obstacles for a grid of the given size.
@@ -74,12 +74,15 @@ public class Obstacle {
         }
     }
 
-    /**
-     * @return the blocked cells
-     */
-    public ArrayList<Point> getObstacles() {
-        return obstacles;
-    }
+/**
+ *  Returns the obstacles as read-only view
+ *  Callers can look but not change the list i.e. use {@link #add}, {@link #newObstacles} or {@link #reset}
+ *
+ * @return read-only list of blocked cells
+ */
+public List<Point> getObstacles() {
+    return Collections.unmodifiableList(obstacles);
+}
 
     /**
      * Removes every obstacle, used when a new round starts.
