@@ -9,9 +9,24 @@ import java.util.List;
 
 import java.util.Random;
 
+/**
+ * A plain red coin worth 5 points, and the base class of every power-up
+ * coin. It is placed on a random cell clear of the snake and the obstacles;
+ * subclasses change the points, the effect and the sprite
+ */
 public class Coin {
     private Point pos;
 
+    /**
+     * Places the coin on a random free cell
+     *
+     * @param x        grid width in cells
+     * @param y        grid height in cells
+     * @param snake    the coin is never placed on the snake
+     * @param obstacle the coin is never placed on an obstacle
+     * @param random   picks the cell; tests pass a seeded one
+     * @throws IllegalStateException if no free cell is left
+     */
     public Coin(int x, int y, Snake snake, Obstacle obstacle, Random random) {
         Point head = snake.getHead();
         List<Point> body = snake.getBody();
@@ -31,11 +46,16 @@ public class Coin {
         pos = free.get(random.nextInt(free.size()));
         }
 
-
+    /**
+     * @return a copy of the coin's cell
+     */
     public Point getPos() {
         return new Point(pos);
     }
 
+    /**
+     * @return points scored for eating this coin
+     */
     public int getPoints() {
         int points = 5;
         return points;

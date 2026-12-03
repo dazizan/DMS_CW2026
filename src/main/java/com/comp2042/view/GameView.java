@@ -23,6 +23,11 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
+/**
+ * Draws the game: the board on a canvas, the score label, and the pause,
+ * game-over and win panel. It reads the model but never changes it; the
+ * controller tells it when to redraw and which panel to show.
+ */
 public class GameView {
 
     private static final Color BACKGROUND = Color.web("feffe4");
@@ -52,16 +57,33 @@ public class GameView {
     private boolean fullsize = false;
     private int[][] turnArray;
 
+    /**
+     * Creates the view for one game.
+     *
+     * @param game supplies the board size and the cell size
+     */
     public GameView(Game game) {
 
         this.game = game;
         this.turnArray = new int[game.getWidth()][game.getHeight()];
     }
 
+    /**
+     * Forgets every corner drawn so far; called when the game restarts.
+     */
     public void resetTurns() {
         turnArray = new int[game.getWidth()][game.getHeight()];
     }
 
+    /**
+     * Creates the canvas at the scene's size, draws the first frame, and sets
+     * up the score label and the overlay panel.
+     *
+     * @param scene    the game scene; its size sets the canvas size
+     * @param snake    the snake to draw
+     * @param coin     the coin to draw
+     * @param obstacle the obstacles to draw
+     */
     public void makeScene(Scene scene, Snake snake, Coin coin, Obstacle obstacle) {
         Scene gameScene = scene;
         gridCanvas = new Canvas(gameScene.getWidth(), gameScene.getHeight());
@@ -98,6 +120,17 @@ public class GameView {
         StackPane.setAlignment(scoreLabel, Pos.BOTTOM_CENTER);
     }
 
+    /**
+     * Enters or leaves fullscreen and resizes the board to match. In
+     * fullscreen the canvas and every sprite grow to fit the screen; leaving
+     * it restores the original size.
+     *
+     * @param fullScreen   true to enter fullscreen, false to leave it
+     * @param primaryStage the game window
+     * @param obstacle     the obstacles to redraw
+     * @param snake        the snake to redraw
+     * @param coin         the coin to redraw
+     */
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snake, Coin coin) {
         primaryStage.setFullScreen(fullScreen);
 
@@ -131,6 +164,13 @@ public class GameView {
         scoreLabel.setStyle("-fx-font-size: " + scoreSize + ";");
     }
 
+    /**
+     * Redraws the whole board: background, coin, snake and obstacles.
+     *
+     * @param coin     the coin to draw
+     * @param snake    the snake to draw
+     * @param obstacle the obstacles to draw
+     */
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
         gc.setFill(BACKGROUND);
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
@@ -204,6 +244,14 @@ public class GameView {
         gc.restore();
     }
 
+    /**
+     * Records a corner at the snake's head, so that cell is drawn with the
+     * turn sprite rotated for this turn.
+     *
+     * @param snake the snake whose head is turning
+     * @param from  the direction before the turn
+     * @param to    the direction after the turn
+     */
     public void turnDir(Snake snake, Direction from, Direction to) {
         int turn;
         if ((from == Direction.LEFT && to == Direction.UP) || (from == Direction.DOWN && to == Direction.RIGHT)) {
@@ -278,6 +326,9 @@ public class GameView {
         return button;
     }
 
+    /**
+     * Shows the current points in the score label.
+     */
     public void updateScoreLabel() {
         scoreLabel.setText("Score: " + game.getScorePoints());
     }
