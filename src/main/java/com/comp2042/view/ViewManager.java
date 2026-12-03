@@ -57,6 +57,16 @@ public class ViewManager {
     }
 
     /**
+     * Shows the main menu again after a game, at its own 550 x 400 size
+     * and centred on the screen.
+     */
+    public void showMainMenu() {
+        primaryStage.sizeToScene();
+        primaryStage.centerOnScreen();
+        primaryStage.show();
+    }
+
+    /**
      * Creates a fresh, non-resizable game window with the game's title and icon.
      */
     public void initGameStage() {
