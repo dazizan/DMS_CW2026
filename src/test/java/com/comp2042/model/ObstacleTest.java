@@ -10,6 +10,8 @@ import java.awt.Point;
 import java.util.HashSet;
 import java.util.List;
 
+import java.util.Random;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -28,7 +30,7 @@ class ObstacleTest {
     void setUp() {
         obstacle = new Obstacle(SIZE, SIZE);
         snake = new Snake(SIZE, SIZE, false, obstacle);
-        coin = new Coin(SIZE, SIZE, snake, obstacle);
+        coin = new Coin(SIZE, SIZE, snake, obstacle, new Random());
     }
 
     // ----- Normal cases -----
@@ -88,7 +90,7 @@ class ObstacleTest {
     void nearlyFullBoardReturnsFewer() {
         Obstacle small = new Obstacle(7, 7);
         Snake smallSnake = new Snake(7, 7, false, small);
-        Coin smallCoin = new Coin(7, 7, smallSnake, small);
+        Coin smallCoin = new Coin(7, 7, smallSnake, small, new Random());
 
         int added = small.newObstacles(smallSnake, smallCoin, 100);
 

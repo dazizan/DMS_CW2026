@@ -15,6 +15,7 @@ public class Game {
     private double multiplier;
     private int points;
     private double speed;
+    private double speedBonus;
     private boolean powerUp;
     private boolean noBorder;
 
@@ -99,6 +100,7 @@ public class Game {
         coinsEaten = 0;
         points = 0;
         maxScore = width * height - 2;
+        speedBonus = 0;
     }
 
     /**
@@ -136,6 +138,24 @@ public class Game {
      */
     public double getSpeed() {
         return speed;
+    }
+
+    /**
+     * Sets the extra speed from a rainbow coin. Setting it to 0 removes it.
+     *
+     * @param bonus extra moves per second
+     */
+    public void setSpeedBonus(double bonus) {
+        speedBonus = bonus;
+    }
+
+    /**
+     * Returns the speed the game should run at right now
+     *
+     * @return base speed plus any rainbow coin bonus, in move per second
+     */
+    public double getCurrentSpeed() {
+        return speed + speedBonus;
     }
 
     /**
