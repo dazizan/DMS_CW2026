@@ -12,12 +12,12 @@ public class Main extends Application {
 
     private static ViewManager viewManager;
 
-    @Override
     /**
      * Called by JavaFX at startup: creates the ViewManager and opens the main menu.
      *
      * @param primaryStage the window JavaFX provides; this game opens its own windows instead
      */
+    @Override
     public void start(Stage primaryStage) {
         viewManager = new ViewManager();
         viewManager.initializeMainMenu();
