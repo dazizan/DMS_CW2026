@@ -5,16 +5,18 @@ package com.comp2042.model;
  * around the edges instead of dying at a wall.
  */
 public enum Difficulty {
-    EASY(8.5, true),
-    NORMAL(8.5, false),
-    HARD(13, false);
+    EASY(8.5, true, "Easy"),
+    NORMAL(8.5, false, "Normal"),
+    HARD(13, false, "Hard");
 
     private final double speed;
     private final boolean wrapAround;
+    private final String label;
 
-    Difficulty(double speed, boolean wrapAround) {
+    Difficulty(double speed, boolean wrapAround, String label) {
         this.speed = speed;
         this.wrapAround = wrapAround;
+        this.label = label;
     }
 
     /** @return moves per second */
@@ -25,5 +27,24 @@ public enum Difficulty {
     /** @return true if the snake comes out on the other side at a wall */
     public boolean isWrapAround() {
         return wrapAround;
+
+}
+
+
+/**
+ * @return the name shown on the settings button, e.g. "Normal"
+ */
+public String getLabel() {
+    return label;
+}
+
+/**
+ * Steps to the next difficulty, as the settings button does on each click.
+ *
+ * @return EASY gives NORMAL, NORMAL gives HARD, and HARD goes back to EASY
+ */
+public Difficulty next() {
+    Difficulty[] all = values();
+    return all[(ordinal() + 1) % all.length];
     }
 }
