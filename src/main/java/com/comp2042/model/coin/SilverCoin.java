@@ -7,8 +7,21 @@ import com.comp2042.model.Snake;
 
 import java.util.Random;
 
+/**
+ * Silver coin: worth 5 points, and adds 3 or more obstacles, lowering the win target by the number added.
+ * Only spawns while there are no obstacles
+ */
 public class SilverCoin extends Coin {
 
+    /**
+     * Places a silver coin on a random free cell.
+     *
+     * @param x        grid width in cells
+     * @param y        grid height in cells
+     * @param snake    the coin is never placed on the snake
+     * @param obstacle the coin is never placed on an obstacle
+     * @param random   picks the cell
+     */
     public SilverCoin(int x, int y, Snake snake, Obstacle obstacle, Random random)
     {
         super(x, y, snake, obstacle, random);

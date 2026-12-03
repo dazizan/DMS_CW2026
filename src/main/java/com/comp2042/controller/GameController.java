@@ -16,6 +16,12 @@ import java.util.Random;
 
 import com.comp2042.model.coin.CoinFactory;
 
+/**
+ * Runs one game. A timeline moves the snake on every tick, handles coins,
+ * wins and crashes, and asks {@link GameView} to redraw. Key presses steer,
+ * pause and switch fullscreen; the overlay buttons resume, restart or go
+ * back to the menu.
+ */
 public class GameController {
     private Snake snake;
     private Coin coin;
@@ -34,6 +40,17 @@ public class GameController {
     private boolean keyPressed = false;
     private boolean paused = false;
 
+    /**
+     * Wires one game together and connects the overlay buttons. The snake
+     * stays still until the first arrow key.
+     *
+     * @param snake    the player's snake
+     * @param coin     the first coin on the board
+     * @param game     score, win target and speed
+     * @param gameView draws the board and the overlay panels
+     * @param obstacle the obstacles on the board
+     * @param stage    the game window, used to enter and leave fullscreen
+     */
     public GameController(Snake snake, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
         this.snake = snake;
         this.coin = coin;
