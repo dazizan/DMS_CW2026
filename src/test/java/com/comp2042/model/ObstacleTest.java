@@ -82,6 +82,13 @@ class ObstacleTest {
         assertEquals(51, obstacle.getObstacles().size());
     }
 
+    @Test
+    @DisplayName("The obstacle list can't be changed from outside")
+    void obstacleListIsReadOnly() {
+        assertThrows(UnsupportedOperationException.class,
+                () -> obstacle.getObstacles().add(new Point(0, 0)));
+    }
+
     // ----- Error cases -----
 
     @Test

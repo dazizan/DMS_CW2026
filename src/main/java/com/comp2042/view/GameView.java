@@ -17,7 +17,9 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import java.awt.*;
 import com.comp2042.model.Direction;
-
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.layout.StackPane;
 
 public class GameView {
 
@@ -29,16 +31,16 @@ public class GameView {
     private final ImageView turnView = new ImageView(Assets.sprite("snaketurnleft.png"));
     private final ImageView tailView = new ImageView(Assets.sprite("snaketail.png"));
 
-    public Canvas gridCanvas;
-    public GraphicsContext gc;
+    private Canvas gridCanvas;
+    private GraphicsContext gc;
 
-    public Label gameOverLabel;
-    public Label gameWonLabel;
-    public Label scoreLabel;
+    private Label gameOverLabel;
+    private Label gameWonLabel;
+    private Label scoreLabel;
     private boolean gameOverVis = false;
     private boolean gameWonVis = false;
 
-    private Game game;
+    private final Game game;
     private double initX;
     private double initY;
     private double fullScale = 1;
@@ -81,6 +83,19 @@ public class GameView {
         scoreLabel.setVisible(true);
     }
 
+    /**
+     * Puts the canvas and the three labels into the game window's pane and positions the labels
+     *
+     * @param pane the pane at the root of the game scene
+     */
+    public void addTo(StackPane pane) {
+        pane.getChildren().addAll(gridCanvas, gameOverLabel, gameWonLabel, scoreLabel);
+        pane.setPadding(new Insets(20));
+        StackPane.setAlignment(gameOverLabel, Pos.TOP_CENTER);
+        StackPane.setAlignment(gameWonLabel, Pos.TOP_CENTER);
+        StackPane.setAlignment(scoreLabel, Pos.BOTTOM_CENTER);
+    }
+
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snake, Coin coin) {
         primaryStage.setFullScreen(fullScreen);
 
@@ -103,7 +118,19 @@ public class GameView {
 
         gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
         gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
+
+        if (fullScreen) {
+            setLabelSizes(50,35);
+        }   else{
+            setLabelSizes(15, 15);
+        }
         drawGrid(coin, snake, obstacle);
+    }
+
+    private void setLabelSizes(int messageSize, int scoreSize){
+        gameOverLabel.setStyle("-fx-font-size: " + messageSize + ";");
+        gameWonLabel.setStyle("-fx-font-size: " + messageSize + ";");
+        scoreLabel.setStyle("-fx-font-size: " + scoreSize + ";");
     }
 
     public void drawGrid(Coin coin, Snake snake, Obstacle obstacle) {
