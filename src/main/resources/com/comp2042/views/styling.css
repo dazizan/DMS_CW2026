@@ -52,15 +52,26 @@
     -fx-font-size: 40;
 }
 
-#gameOverLabel {
-    -fx-font-family: "SF Pixelate";
-    -fx-font-size: 30;
+#overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-background-radius: 10;
+    -fx-padding: 20 40 20 40;
 }
-#gameWonLabel {
+#overlayTitle {
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 30;
+    -fx-text-fill: white;
 }
 #scoreLabel {
     -fx-font-family: "SF Pixelate";
+    -fx-font-size: 20;
+}
+
+.settingsTitle {
+    -fx-font-family: "SF Pixelate Shaded";
+    -fx-font-size: 40;
+}
+
+.settingLabel {
     -fx-font-size: 20;
 }

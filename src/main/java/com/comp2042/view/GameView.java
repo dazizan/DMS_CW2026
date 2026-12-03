@@ -19,6 +19,9 @@ import com.comp2042.model.Direction;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.StackPane;
+import javafx.scene.control.Button;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 
 public class GameView {
 
@@ -33,11 +36,14 @@ public class GameView {
     private Canvas gridCanvas;
     private GraphicsContext gc;
 
-    private Label gameOverLabel;
-    private Label gameWonLabel;
     private Label scoreLabel;
-    private boolean gameOverVis = false;
-    private boolean gameWonVis = false;
+
+    // Pause, game-over and win panel, drawn over the board
+    private final Label overlayTitle = new Label();
+    private final Button resumeButton = overlayButton("Resume");
+    private final Button restartButton = overlayButton("Restart");
+    private final Button menuButton = overlayButton("Menu");
+    private final VBox overlay = new VBox(10, overlayTitle, resumeButton, restartButton, menuButton);
 
     private final Game game;
     private double initX;
@@ -64,16 +70,14 @@ public class GameView {
         gc = gridCanvas.getGraphicsContext2D();
         drawGrid(coin, snake, obstacle);
 
-        gameOverLabel = new Label("GAME OVER");
-        gameOverLabel.setId("gameOverLabel");
         String css = "com/comp2042/views/styling.css";
-        gameOverLabel.getStylesheets().add(css);
-        gameOverLabel.setVisible(false);
 
-        gameWonLabel = new Label("YOU WON!");
-        gameWonLabel.setId("gameWonLabel");
-        gameWonLabel.getStylesheets().add(css);
-        gameWonLabel.setVisible(false);
+        overlayTitle.setId("overlayTitle");
+        overlay.setId("overlay");
+        overlay.getStylesheets().add(css);
+        overlay.setAlignment(Pos.CENTER);
+        overlay.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        overlay.setVisible(false);
 
         scoreLabel = new Label("Score: " + game.getScorePoints());
         scoreLabel.setId("scoreLabel");
@@ -83,15 +87,14 @@ public class GameView {
     }
 
     /**
-     * Puts the canvas and the three labels into the game window's pane and positions the labels
+     * Puts the canvas, the score label and the overlay panel into the game
+     * window's pane. The overlay goes last so it is drawn on top.
      *
      * @param pane the pane at the root of the game scene
      */
     public void addTo(StackPane pane) {
-        pane.getChildren().addAll(gridCanvas, gameOverLabel, gameWonLabel, scoreLabel);
+        pane.getChildren().addAll(gridCanvas, scoreLabel, overlay);
         pane.setPadding(new Insets(20));
-        StackPane.setAlignment(gameOverLabel, Pos.TOP_CENTER);
-        StackPane.setAlignment(gameWonLabel, Pos.TOP_CENTER);
         StackPane.setAlignment(scoreLabel, Pos.BOTTOM_CENTER);
     }
 
@@ -115,20 +118,16 @@ public class GameView {
             fullsize = false;
         }
 
-        gameOverLabel.setFont(new Font("Arial", 25 * fullScale));
-        gameWonLabel.setFont(new Font("Arial", 25 * fullScale));
-
         if (fullScreen) {
             setLabelSizes(50,35);
         }   else{
-            setLabelSizes(15, 15);
+            setLabelSizes(30, 20);
         }
         drawGrid(coin, snake, obstacle);
     }
 
-    private void setLabelSizes(int messageSize, int scoreSize){
-        gameOverLabel.setStyle("-fx-font-size: " + messageSize + ";");
-        gameWonLabel.setStyle("-fx-font-size: " + messageSize + ";");
+    private void setLabelSizes(int titleSize, int scoreSize) {
+        overlayTitle.setStyle("-fx-font-size: " + titleSize + ";");
         scoreLabel.setStyle("-fx-font-size: " + scoreSize + ";");
     }
 
@@ -222,24 +221,61 @@ public class GameView {
         turnArray[head.x][head.y] = turn;
     }
 
-    public void gameOver(Snake snake) {
-        if (snake.getDead() && !gameOverVis) {
-            gameOverVis = true;
-            gameOverLabel.setVisible(true);
-        } else if (!snake.getDead() && gameOverVis) {
-            gameOverLabel.setVisible(false);
-            gameOverVis = false;
-        }
+    /**
+     * Connects the overlay buttons to the controller. The view only shows
+     * the buttons; the controller decides what each one does.
+     *
+     * @param onResume  run by the Resume button
+     * @param onRestart run by the Restart button
+     * @param onMenu    run by the Menu button
+     */
+    public void setOverlayActions(Runnable onResume, Runnable onRestart, Runnable onMenu) {
+        resumeButton.setOnAction(event -> onResume.run());
+        restartButton.setOnAction(event -> onRestart.run());
+        menuButton.setOnAction(event -> onMenu.run());
     }
 
-    public void gameWon() {
-        if (game.gameWon() && !gameWonVis) {
-            gameWonVis = true;
-            gameWonLabel.setVisible(true);
-        } else if (!game.gameWon() && gameWonVis) {
-            gameWonVis = false;
-            gameWonLabel.setVisible(false);
-        }
+    /**
+     * Shows the pause panel with Resume, Restart and Menu.
+     */
+    public void showPaused() {
+        showOverlay("PAUSED", true);
+    }
+
+    /**
+     * Shows the game-over panel with Restart and Menu.
+     */
+    public void showGameOver() {
+        showOverlay("GAME OVER", false);
+    }
+
+    /**
+     * Shows the win panel with Restart and Menu.
+     */
+    public void showGameWon() {
+        showOverlay("YOU WON!", false);
+    }
+
+    /**
+     * Hides whichever panel is showing.
+     */
+    public void hideOverlay() {
+        overlay.setVisible(false);
+    }
+
+    private void showOverlay(String title, boolean canResume) {
+        overlayTitle.setText(title);
+        resumeButton.setVisible(canResume);
+        resumeButton.setManaged(canResume);
+        overlay.setVisible(true);
+    }
+
+    // The buttons never take keyboard focus, so the arrow keys keep steering the snake
+    private static Button overlayButton(String text) {
+        Button button = new Button(text);
+        button.setPrefSize(115, 40);
+        button.setFocusTraversable(false);
+        return button;
     }
 
     public void updateScoreLabel() {
