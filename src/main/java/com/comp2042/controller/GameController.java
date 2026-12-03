@@ -198,8 +198,9 @@ public class GameController {
 
     private void backToMenu() {
         animation.stop();
-        Main.getViewManager().getPrimaryStage().show();
-        Main.getViewManager().getGameStage().close();
+        stage.setFullScreen(false);
+        stage.close();
+        Main.getViewManager().showMainMenu();
     }
 
     private void powerCoin() {
