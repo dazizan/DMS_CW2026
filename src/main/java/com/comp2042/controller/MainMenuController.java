@@ -12,17 +12,30 @@ import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import java.util.Random;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.layout.VBox;
 
 /**
- * Controller for the main menu. Its Start button builds a new game with the
- * model, view and controller wired together, and opens it in the game window.
+ * Controller for the main menu and its settings panel. Start builds a new
+ * game with the chosen difficulty and power-up setting, Settings opens the
+ * panel that changes them, and Quit closes the program.
  */
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
     private static final int Y_VALUE = 20;
-    private static final boolean POWER_UP = true;
-    private static final Difficulty DIFFICULTY = Difficulty.NORMAL;
+    @FXML
+    private VBox settingsPane;
+    @FXML
+    private Button difficultyButton;
+    @FXML
+    private Button powerUpsButton;
+
+    // The menu window is reused after every game, so these last until the program closes
+    private Difficulty difficulty = Difficulty.NORMAL;
+    private boolean powerUps = true;
 
     private Scene gameScene;
 
@@ -43,7 +56,7 @@ public class MainMenuController {
     }
 
     private void launchSnake(Stage gameStage) {
-        Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, DIFFICULTY);
+        Game game = new Game(X_VALUE, Y_VALUE, powerUps, difficulty);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle, new Random());
@@ -58,6 +71,49 @@ public class MainMenuController {
 
         gameView.makeScene(gameScene, snake, coin, obstacle);
         gameView.addTo(gamePane);
+    }
+
+
+    /**
+     * Called by the Settings button. Shows the settings panel over the menu.
+     */
+    @FXML
+    private void showSettings() {
+        settingsPane.setVisible(true);
+    }
+
+    /**
+     * Called by the Back button. Hides the settings panel; the choices are kept.
+     */
+    @FXML
+    private void hideSettings() {
+        settingsPane.setVisible(false);
+    }
+
+    /**
+     * Called by the difficulty button. Steps to the next difficulty and shows its name.
+     */
+    @FXML
+    private void cycleDifficulty() {
+        difficulty = difficulty.next();
+        difficultyButton.setText(difficulty.getLabel());
+    }
+
+    /**
+     * Called by the power-ups button. Turns the power-up coins on or off.
+     */
+    @FXML
+    private void togglePowerUps() {
+        powerUps = !powerUps;
+        powerUpsButton.setText(powerUps ? "On" : "Off");
+    }
+
+    /**
+     * Called by the Quit button. Closes every window and ends the program.
+     */
+    @FXML
+    private void handleQuit() {
+        Platform.exit();
     }
 
 }

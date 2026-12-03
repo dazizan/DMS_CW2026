@@ -64,3 +64,12 @@
     -fx-font-family: "SF Pixelate";
     -fx-font-size: 20;
 }
+
+.settingsTitle {
+    -fx-font-family: "SF Pixelate Shaded";
+    -fx-font-size: 40;
+}
+
+.settingLabel {
+    -fx-font-size: 20;
+}
