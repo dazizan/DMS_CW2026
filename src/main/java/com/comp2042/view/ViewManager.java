@@ -6,6 +6,11 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.scene.input.KeyCombination;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Screen;
 
 import java.io.IOException;
 
@@ -29,7 +34,7 @@ public class ViewManager {
     }
 
     /**
-     * Loads MainMenu.fxml into the primary window and shows it.
+     * Loads MainMenu.fxml into the primary window and shows it. + and - zoom the menu in and out
      */
     public void initializeMainMenu() {
         try {
@@ -40,30 +45,73 @@ public class ViewManager {
             exception.printStackTrace();
         }
 
-        Scene mainScene = new Scene(root);
+        // The StackPane keeps the 550 x 400 menu centred when it is zoomed in.
+        // It takes the menu's stylesheet, so the .root rule keeps the background white.
+        StackPane menuPane = new StackPane(root);
+        menuPane.getStylesheets().setAll(root.getStylesheets());
+        Scene mainScene = new Scene(menuPane);
+        mainScene.setOnKeyPressed(this::handleMenuKey);
 
         primaryStage.setScene(mainScene);
         primaryStage.setResizable(false);
         primaryStage.getIcons().add(snakeLogo);
         primaryStage.setTitle("Snake Game");
+        primaryStage.setFullScreenExitHint("Press - or ESC to leave fullscreen");
+        primaryStage.fullScreenProperty().addListener(
+                (property, wasFullScreen, isFullScreen) -> scaleMainMenu(isFullScreen));
         primaryStage.show();
     }
 
     /**
-     * @return the main menu window
+     * Shows the main menu again after a game, centred on the screen at its
+     * own 550 x 400 size, or zoomed in if the game was.
+     *
+     * @param zoomedIn true to show the menu zoomed in
      */
-    public Stage getPrimaryStage() {
-        return primaryStage;
-    }
-
-    /**
-     * Shows the main menu again after a game, at its own 550 x 400 size
-     * and centred on the screen.
-     */
-    public void showMainMenu() {
+    public void showMainMenu(boolean zoomedIn) {
         primaryStage.sizeToScene();
         primaryStage.centerOnScreen();
+        primaryStage.setFullScreen(zoomedIn);
         primaryStage.show();
+    }
+
+
+    /**
+     * Hides the main menu when a game starts. It leaves fullscreen first, so
+     * the game window never opens while the menu fills the screen.
+     */
+    public void hideMainMenu() {
+        primaryStage.setFullScreen(false);
+        primaryStage.close();
+    }
+
+    /**
+     * @return true if the main menu is zoomed in, that is fullscreen
+     */
+    public boolean isMenuZoomedIn() {
+        return primaryStage.isFullScreen();
+    }
+
+    // + and - zoom the menu in and out, the same keys as in the game
+    private void handleMenuKey(KeyEvent event) {
+        KeyCode code = event.getCode();
+        if (code == KeyCode.PLUS || code == KeyCode.EQUALS || code == KeyCode.ADD) {
+            primaryStage.setFullScreen(true);
+        } else if (code == KeyCode.MINUS || code == KeyCode.SUBTRACT) {
+            primaryStage.setFullScreen(false);
+        }
+    }
+
+    // Runs on every change to fullscreen, including ESC, so the scale always matches the window
+    private void scaleMainMenu(boolean fullScreen) {
+        double scale = 1;
+        if (fullScreen) {
+            Rectangle2D screen = Screen.getPrimary().getVisualBounds();
+            scale = Math.min(screen.getWidth() / root.getPrefWidth(),
+                    screen.getHeight() / root.getPrefHeight());
+        }
+        root.setScaleX(scale);
+        root.setScaleY(scale);
     }
 
     /**
