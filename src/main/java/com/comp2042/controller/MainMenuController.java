@@ -13,6 +13,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import java.util.Random;
 
 /**
  * Controller for the main menu. Its Start button builds a new game with the
@@ -47,7 +48,7 @@ public class MainMenuController {
         Game game = new Game(X_VALUE, Y_VALUE, POWER_UP, DIFFICULTY);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
-        Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle);
+        Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle, new Random());
 
         GameView gameView = new GameView(game);
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage);

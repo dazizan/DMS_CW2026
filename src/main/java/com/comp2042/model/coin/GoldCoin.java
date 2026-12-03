@@ -3,10 +3,12 @@ package com.comp2042.model.coin;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 
+import java.util.Random;
+
 public class GoldCoin extends Coin {
 
-    public GoldCoin(int x, int y, Snake snake, Obstacle obstacle) {
-        super(x, y, snake, obstacle);
+    public GoldCoin(int x, int y, Snake snake, Obstacle obstacle, Random random) {
+        super(x, y, snake, obstacle, random);
     }
 
     public int getPoints() {
