@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.scene.input.KeyCombination;
 
 import java.io.IOException;
 
@@ -63,7 +64,12 @@ public class ViewManager {
         gameStage.setTitle("Snake Game");
         gameStage.getIcons().add(snakeLogo);
         gameStage.setResizable(false);
+
+        gameStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
+        gameStage.setFullScreenExitHint("Press - to leave fullscreen");
     }
+
+
 
     /**
      * @return the game window, or null before {@link #initGameStage()} is called
