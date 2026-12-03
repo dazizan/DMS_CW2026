@@ -32,6 +32,7 @@ public class GameController {
     private Direction direction = Direction.LEFT;
     private Direction lastDirection = Direction.LEFT;
     private boolean keyPressed = false;
+    private boolean paused = false;
 
     public GameController(Snake snake, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
         this.snake = snake;
@@ -43,6 +44,7 @@ public class GameController {
         this.obstacle = obstacle;
         animation.setCycleCount(Animation.INDEFINITE);
         animation.setRate(game.getSpeed());
+        gameView.setOverlayActions(this::resume, this::reset, this::backToMenu);
     }
 
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
@@ -57,8 +59,8 @@ public class GameController {
                 if (game.gameWon()) {
                     this.animation.stop();
                     gameView.drawGrid(coin, snake, obstacle);
-                    gameView.gameWon();
                     gameView.updateScoreLabel();
+                    gameView.showGameWon();
                     return;
                 }
                 coin = coinFactory.create(game, snake, obstacle);
@@ -69,45 +71,50 @@ public class GameController {
             if (!snake.getDead() || snake.hitSelf()) {
                 gameView.drawGrid(coin, snake, obstacle);
             }
-
-            gameView.gameWon();
-            gameView.gameOver(snake);
             gameView.updateScoreLabel();
+
+            if (snake.getDead()) {
+                this.animation.stop();
+                gameView.showGameOver();
+            }
         }
     }));
+        /**
+         * Handles a key pressed in the game window. Arrow keys start and steer
+         * the snake, P or ESC pauses and resumes, and + and - enter and leave
+         * fullscreen.
+         *
+         * @param event the key press from the game scene
+         */
+        public void handle(KeyEvent event) {
+            KeyCode code = event.getCode();
 
-    public void handle(KeyEvent event) {
-        if (event.getCode().isArrowKey() && !snake.getDead() && !game.gameWon()) animation.play();
-
-        Direction pressed = toDirection(event.getCode());
-        if (pressed != null && !pressed.isOpposite(direction) && !keyPressed) {
-            lastDirection = direction;
-            direction = pressed;
-            keyPressed = true;
-            gameView.turnDir(snake, lastDirection, direction);
-        }
-
-        if (event.getCode().equals(KeyCode.P)) {
-            animation.stop();
-        }
-
-        if (event.getCode().equals(KeyCode.TAB)) {
-            reset();
-        }
-
-        KeyCode code = event.getCode();
-        if (code == KeyCode.PLUS || code == KeyCode.EQUALS || code == KeyCode.ADD) {
-            gameView.scaleToFullscreen(true, stage, obstacle, snake, coin);
-        }
-            if(code == KeyCode.MINUS || code == KeyCode.SUBTRACT) {
+            if (code == KeyCode.PLUS || code == KeyCode.EQUALS || code == KeyCode.ADD) {
+                gameView.scaleToFullscreen(true, stage, obstacle, snake, coin);
+            }
+            if (code == KeyCode.MINUS || code == KeyCode.SUBTRACT) {
                 gameView.scaleToFullscreen(false, stage, obstacle, snake, coin);
-        }
+            }
 
-        if (event.getCode().equals(KeyCode.ESCAPE)) {
-            animation.stop();
-            Main.getViewManager().getPrimaryStage().show();
-            Main.getViewManager().getGameStage().close();
-        }
+            if (code == KeyCode.P || code == KeyCode.ESCAPE) {
+                togglePause();
+                return;
+            }
+            if (paused || snake.getDead() || game.gameWon()) {
+                return;   // only the panel's buttons work now
+            }
+
+            if (code.isArrowKey()) {
+                animation.play();
+            }
+
+            Direction pressed = toDirection(code);
+            if (pressed != null && !pressed.isOpposite(direction) && !keyPressed) {
+                lastDirection = direction;
+                direction = pressed;
+                keyPressed = true;
+                gameView.turnDir(snake, lastDirection, direction);
+            }
     }
 
     /**
@@ -142,11 +149,40 @@ public class GameController {
         obstacle.reset();
         gameView.resetTurns();
 
-        gameView.gameWon();
-        gameView.gameOver(snake);
+        paused = false;
+        gameView.hideOverlay();
         gameView.updateScoreLabel();
 
         gameView.drawGrid(coin, snake, obstacle);
+    }
+
+
+    private void togglePause() {
+        if (snake.getDead() || game.gameWon()) {
+            return;   // the game-over or win panel is already showing
+        }
+        if (paused) {
+            resume();
+        } else {
+            animation.pause();
+            paused = true;
+            gameView.showPaused();
+        }
+    }
+
+    // A game paused before its first move stays still until an arrow key, as at the start
+    private void resume() {
+        paused = false;
+        gameView.hideOverlay();
+        if (animation.getStatus() == Animation.Status.PAUSED) {
+            animation.play();
+        }
+    }
+
+    private void backToMenu() {
+        animation.stop();
+        Main.getViewManager().getPrimaryStage().show();
+        Main.getViewManager().getGameStage().close();
     }
 
     private void powerCoin() {
