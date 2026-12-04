@@ -48,6 +48,7 @@ class GameTest {
         Game g = new Game(WIDTH, HEIGHT, true, difficulty);
         assertEquals(speed, g.getSpeed());
         assertEquals(noBorder, g.isNoBorder());
+        assertEquals(difficulty, g.getDifficulty());
     }
 
     // ----- Edge cases -----
