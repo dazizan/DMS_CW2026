@@ -9,7 +9,7 @@ import java.util.Random;
 
 /**
  * Silver coin: worth 5 points, and adds 3 or more obstacles, lowering the win target by the number added.
- * Only spawns while there are no obstacles
+ * Only spawns while no obstacles from an earlier silver coin are on the board
  */
 public class SilverCoin extends Coin {
 
