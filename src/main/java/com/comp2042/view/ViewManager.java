@@ -1,5 +1,6 @@
 package com.comp2042.view;
 
+import com.comp2042.controller.MainMenuController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -22,6 +23,7 @@ public class ViewManager {
 
     private Stage primaryStage = new Stage();
     private AnchorPane root;
+    private MainMenuController menuController;
 
     private Stage gameStage;
 
@@ -41,6 +43,7 @@ public class ViewManager {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(ViewManager.class.getResource("/com/comp2042/views/MainMenu.fxml"));
             root = loader.load();
+            menuController = loader.getController();
         } catch (IOException exception) {
             exception.printStackTrace();
         }
@@ -65,10 +68,12 @@ public class ViewManager {
     /**
      * Shows the main menu again after a game, centred on the screen at its
      * own 550 x 400 size, or zoomed in if the game was.
+     * The best score on the menu is refreshed first
      *
      * @param zoomedIn true to show the menu zoomed in
      */
     public void showMainMenu(boolean zoomedIn) {
+        menuController.showBestScore();
         primaryStage.sizeToScene();
         primaryStage.centerOnScreen();
         primaryStage.setFullScreen(zoomedIn);
