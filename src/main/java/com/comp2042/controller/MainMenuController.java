@@ -2,6 +2,7 @@ package com.comp2042.controller;
 
 import com.comp2042.Main;
 import com.comp2042.model.Game;
+import com.comp2042.model.LevelLoader;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
 import com.comp2042.model.coin.Coin;
@@ -60,10 +61,12 @@ public class MainMenuController {
         gameStage.show();
     }
 
-    // Builds one game in the game window and returns its controller
+    // Builds one game in the game window and returns its controller.
+    // The walls go in before the snake and coin, so the coin never lands on one
     private GameController launchSnake(Stage gameStage) {
-        Game game = new Game(X_VALUE, Y_VALUE, powerUps, difficulty);
+        Game game = new Game(X_VALUE, Y_VALUE, powerUps, difficulty, LevelLoader.loadAll(X_VALUE, Y_VALUE));
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
+        obstacle.setWalls(game.getWalls());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle, new Random());
 

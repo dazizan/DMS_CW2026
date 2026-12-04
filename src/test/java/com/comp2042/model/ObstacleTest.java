@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import java.awt.Point;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
@@ -87,6 +88,49 @@ class ObstacleTest {
     void obstacleListIsReadOnly() {
         assertThrows(UnsupportedOperationException.class,
                 () -> obstacle.getObstacles().add(new Point(0, 0)));
+    }
+
+    // ----- Walls (A2) -----
+
+    @Test
+    @DisplayName("A2: walls are blocked cells and stay after a reset")
+    void wallsStayAfterReset() {
+        List<Point> walls = List.of(new Point(0, 0), new Point(1, 0));
+        obstacle.setWalls(walls);
+        obstacle.newObstacles(snake, coin, 5);
+
+        obstacle.reset();
+
+        assertEquals(walls, obstacle.getObstacles());
+    }
+
+    @Test
+    @DisplayName("A2: silver coin obstacles avoid walls, and walls don't count towards the 50 limit")
+    void newObstaclesAvoidWalls() {
+        List<Point> border = new ArrayList<>();
+        for (int i = 0; i < SIZE; i++) {
+            border.add(new Point(i, 0));
+            border.add(new Point(i, SIZE - 1));
+        }
+        for (int j = 1; j < SIZE - 1; j++) {
+            border.add(new Point(0, j));
+            border.add(new Point(SIZE - 1, j));
+        }
+        obstacle.setWalls(border);                                   // 76 walls
+
+        assertEquals(10, obstacle.newObstacles(snake, coin, 10));
+        List<Point> all = obstacle.getObstacles();
+        assertEquals(86, all.size());
+        assertEquals(86, new HashSet<>(all).size());                 // none on a wall
+    }
+
+    @Test
+    @DisplayName("A2: only obstacles from a silver coin count as added, not walls")
+    void wallsAreNotAddedObstacles() {
+        obstacle.setWalls(List.of(new Point(0, 0)));
+        assertFalse(obstacle.hasAddedObstacles());
+        obstacle.newObstacles(snake, coin, 1);
+        assertTrue(obstacle.hasAddedObstacles());
     }
 
     // ----- Error cases -----

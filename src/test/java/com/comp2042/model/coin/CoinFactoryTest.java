@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.awt.Point;
+import java.util.List;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -75,6 +76,13 @@ class CoinFactoryTest {
     void noSilverWhileObstaclesExist() {
         obstacle.add(new Point(0, 0));
         assertEquals(Coin.class, createWithRoll(4, true).getClass());
+    }
+
+    @Test
+    @DisplayName("A2: silver coins still appear on a level with walls")
+    void silverOnWalledLevel() {
+        obstacle.setWalls(List.of(new Point(0, 0)));
+        assertEquals(SilverCoin.class, createWithRoll(4, true).getClass());
     }
 
     @ParameterizedTest(name = "power-ups off, roll {0}: red coin")
