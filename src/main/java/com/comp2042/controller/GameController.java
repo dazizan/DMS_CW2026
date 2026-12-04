@@ -32,6 +32,7 @@ public class GameController {
             getClass().getResource("/com/comp2042/views/res/coinSound.wav").toExternalForm());
 
     private Obstacle obstacle;
+    private final HighScoreStore highScores;
     private final Random random = new Random();
     private final CoinFactory coinFactory = new CoinFactory(random);
 
@@ -44,19 +45,22 @@ public class GameController {
      * Wires one game together and connects the overlay buttons. The snake
      * stays still until the first arrow key.
      *
-     * @param snake    the player's snake
-     * @param coin     the first coin on the board
-     * @param game     score, win target and speed
-     * @param gameView draws the board and the overlay panels
-     * @param obstacle the obstacles on the board
-     * @param stage    the game window, used to enter and leave fullscreen
+     * @param snake      the player's snake
+     * @param coin       the first coin on the board
+     * @param game       score, win target and speed
+     * @param gameView   draws the board and the overlay panels
+     * @param obstacle   the obstacles on the board
+     * @param stage      the game window, used to enter and leave fullscreen
+     * @param highScores where a finished game's score is saved if it is a new best
      */
-    public GameController(Snake snake, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
+
+    public GameController(Snake snake, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage, HighScoreStore highScores) {
         this.snake = snake;
         this.coin = coin;
         this.gameView = gameView;
         this.game = game;
         this.stage = stage;
+        this.highScores = highScores;
 
         this.obstacle = obstacle;
         animation.setCycleCount(Animation.INDEFINITE);
@@ -74,10 +78,9 @@ public class GameController {
                 powerCoin();
                 game.incScore();
                 if (game.gameWon()) {
-                    this.animation.stop();
                     gameView.drawGrid(coin, snake, obstacle);
                     gameView.updateScoreLabel();
-                    gameView.showGameWon();
+                    endGame(true);
                     return;
                 }
                 if (game.isLevelComplete()) {
@@ -94,8 +97,7 @@ public class GameController {
             gameView.updateScoreLabel();
 
             if (snake.getDead()) {
-                this.animation.stop();
-                gameView.showGameOver();
+                endGame(false);
             }
         }
     }));
@@ -218,6 +220,20 @@ public class GameController {
             animation.pause();
             paused = true;
             gameView.showPaused();
+        }
+    }
+
+    // Stops the game, saves the score if it beats the best for this
+    // difficulty, and shows the win or game-over panel with the best score
+    private void endGame(boolean won) {
+        animation.stop();
+        Difficulty difficulty = game.getDifficulty();
+        boolean newBest = highScores.submit(difficulty, game.getScorePoints());
+        int best = highScores.getBest(difficulty);
+        if (won) {
+            gameView.showGameWon(best, newBest);
+        } else {
+            gameView.showGameOver(best, newBest);
         }
     }
 

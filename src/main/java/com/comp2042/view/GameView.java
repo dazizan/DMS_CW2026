@@ -311,17 +311,27 @@ public class GameView {
     }
 
     /**
-     * Shows the game-over panel with Restart and Menu.
+     * Shows the game-over panel with the best score, Restart and Menu.
+     *
+     * @param best    the best score for this difficulty, including this game
+     * @param newBest true if this game set it
      */
-    public void showGameOver() {
-        showOverlay("GAME OVER", "", false);
+    public void showGameOver(int best, boolean newBest) {
+        showOverlay("GAME OVER", bestText(best, newBest), false);
     }
 
     /**
-     * Shows the win panel with Restart and Menu.
+     * Shows the win panel with the best score, Restart and Menu.
+     *
+     * @param best    the best score for this difficulty, including this game
+     * @param newBest true if this game set it
      */
-    public void showGameWon() {
-        showOverlay("YOU WON!", "", false);
+    public void showGameWon(int best, boolean newBest) {
+        showOverlay("YOU WON!", bestText(best, newBest), false);
+    }
+
+    private static String bestText(int best, boolean newBest) {
+        return newBest ? "New best: " + best : "Best: " + best;
     }
 
     /**
