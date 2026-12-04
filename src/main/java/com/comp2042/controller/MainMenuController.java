@@ -2,6 +2,7 @@ package com.comp2042.controller;
 
 import com.comp2042.Main;
 import com.comp2042.model.Game;
+import com.comp2042.model.HighScoreStore;
 import com.comp2042.model.LevelLoader;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.Snake;
@@ -16,6 +17,7 @@ import java.util.Random;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 /**
@@ -33,14 +35,35 @@ public class MainMenuController {
     private Button difficultyButton;
     @FXML
     private Button powerUpsButton;
+    @FXML
+    private Label bestLabel;
 
     // The menu window is reused after every game, so these last until the program closes
     private Difficulty difficulty = Difficulty.NORMAL;
     private boolean powerUps = true;
+    private final HighScoreStore highScores = HighScoreStore.inHomeFolder();
 
     private Scene gameScene;
 
     private ViewManager viewManager = Main.getViewManager();
+
+    /**
+     * Called by FXMLLoader once the buttons and labels are injected. Shows
+     * the saved best score for the starting difficulty.
+     */
+    @FXML
+    private void initialize() {
+        showBestScore();
+    }
+
+    /**
+     * Shows the best score for the chosen difficulty, for example
+     * "Best (Normal): 120". The view manager calls it when a game returns
+     * to the menu, so a new best shows straight away.
+     */
+    public void showBestScore() {
+        bestLabel.setText("Best (" + difficulty.getLabel() + "): " + highScores.getBest(difficulty));
+    }
 
     /**
      * Called by the Start button. Opens a new game window, builds a game in
@@ -71,7 +94,7 @@ public class MainMenuController {
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle, new Random());
 
         GameView gameView = new GameView(game);
-        GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage);
+        GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage, highScores);
 
         StackPane gamePane = new StackPane();
         gameScene = new Scene(gamePane, game.getWidth() * game.getMultiplier(), game.getHeight() * game.getMultiplier());
@@ -108,7 +131,10 @@ public class MainMenuController {
     private void cycleDifficulty() {
         difficulty = difficulty.next();
         difficultyButton.setText(difficulty.getLabel());
+        showBestScore();
     }
+
+
 
     /**
      * Called by the power-ups button. Turns the power-up coins on or off.

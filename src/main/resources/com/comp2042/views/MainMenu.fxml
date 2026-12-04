@@ -15,6 +15,7 @@
         <Button fx:id="btn_start" layoutY="180.0" minHeight="40.0" minWidth="115.0" mnemonicParsing="false" onAction="#handleStart" prefHeight="40.0" prefWidth="115.0" styleClass="startAndQuitBtn" text="Start" textFill="WHITE" AnchorPane.leftAnchor="217.5" />
         <Button layoutY="230.0" minHeight="40.0" minWidth="115.0" mnemonicParsing="false" onAction="#showSettings" prefHeight="40.0" prefWidth="115.0" text="Settings" AnchorPane.leftAnchor="217.5" />
         <Button layoutY="280.0" minHeight="40.0" minWidth="115.0" mnemonicParsing="false" onAction="#handleQuit" prefHeight="40.0" prefWidth="115.0" styleClass="startAndQuitBtn" text="Quit" textFill="WHITE" AnchorPane.leftAnchor="217.5" />
+        <Label fx:id="bestLabel" alignment="CENTER" layoutY="335.0" prefWidth="550.0" styleClass="settingLabel" text="Best (Normal): 0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
 
         <VBox fx:id="settingsPane" alignment="CENTER" spacing="10.0" style="-fx-background-color: white;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
