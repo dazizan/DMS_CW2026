@@ -18,9 +18,9 @@ import com.comp2042.model.coin.CoinFactory;
 
 /**
  * Runs one game. A timeline moves the snake on every tick, handles coins,
- * wins and crashes, and asks {@link GameView} to redraw. Key presses steer,
- * pause and switch fullscreen; the overlay buttons resume, restart or go
- * back to the menu.
+ * level-ups, wins and crashes, and asks {@link GameView} to redraw.
+ * Key presses steer, pause and switch fullscreen.
+ * The overlay buttons resume, restart or go back to the menu.
  */
 public class GameController {
     private Snake snake;
@@ -80,9 +80,12 @@ public class GameController {
                     gameView.showGameWon();
                     return;
                 }
+                if (game.isLevelComplete()) {
+                    startNextLevel();
+                    return;
+                }
                 coin = coinFactory.create(game, snake, obstacle);
             }
-
             keyPressed = false;
 
             if (!snake.getDead() || snake.hitSelf()) {
@@ -96,6 +99,7 @@ public class GameController {
             }
         }
     }));
+
         /**
          * Handles a key pressed in the game window. Arrow keys start and steer
          * the snake, P or ESC pauses and resumes, and + and - enter and leave
@@ -161,28 +165,47 @@ public class GameController {
         };
     }
 
-    private void reset() {
+            // Restart: back to level 1 with no points
+            private void reset() {
+                game.resetScore();
+                newBoard();
 
-        animation.jumpTo(Duration.ZERO);
-        animation.stop();
+                paused = false;
+                gameView.hideOverlay();
+                gameView.updateScoreLabel();
 
-        snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
-        coin = coinFactory.createRedCoin(game, snake, obstacle);
+                gameView.drawGrid(coin, snake, obstacle);
+            }
 
-        animation.setRate(game.getSpeed());
-        direction = Direction.LEFT;
-        lastDirection = Direction.LEFT;
-        keyPressed = false;
-        game.resetScore();
-        obstacle.reset();
-        gameView.resetTurns();
+            // Called by the tick that finished a level. The new board waits behind
+            // the level panel, then for an arrow key, as at the start of a game
+            private void startNextLevel() {
+                game.nextLevel();
+                newBoard();
 
-        paused = false;
-        gameView.hideOverlay();
-        gameView.updateScoreLabel();
+                paused = true;
+                gameView.updateScoreLabel();
+                gameView.drawGrid(coin, snake, obstacle);
+                gameView.showLevelStart(game.getLevelNumber(), game.getLevelName());
+            }
 
-        gameView.drawGrid(coin, snake, obstacle);
-    }
+            // Stops the timeline and lays out the current level: its walls, a new
+            // two-cell snake facing left and a red coin
+            private void newBoard() {
+                animation.jumpTo(Duration.ZERO);
+                animation.stop();
+
+                obstacle.reset();
+                obstacle.setWalls(game.getWalls());
+                snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
+                coin = coinFactory.createRedCoin(game, snake, obstacle);
+
+                animation.setRate(game.getSpeed());
+                direction = Direction.LEFT;
+                lastDirection = Direction.LEFT;
+                keyPressed = false;
+                gameView.resetTurns();
+            }
 
 
     private void togglePause() {

@@ -24,9 +24,10 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
- * Draws the game: the board on a canvas, the score label, and the pause,
- * game-over and win panel. It reads the model but never changes it; the
- * controller tells it when to redraw and which panel to show.
+ * Draws the game: the board on a canvas, the score and level label,
+ * and the pause, level, game-over and win panel.
+ * It reads the model but never changes it.
+ * The controller tells it when to redraw and which panel to show.
  */
 public class GameView {
 
@@ -43,12 +44,13 @@ public class GameView {
 
     private Label scoreLabel;
 
-    // Pause, game-over and win panel, drawn over the board
+    // Pause, level, game-over and win panel, drawn over the board
     private final Label overlayTitle = new Label();
+    private final Label overlayInfo = new Label();
     private final Button resumeButton = overlayButton("Resume");
     private final Button restartButton = overlayButton("Restart");
     private final Button menuButton = overlayButton("Menu");
-    private final VBox overlay = new VBox(10, overlayTitle, resumeButton, restartButton, menuButton);
+    private final VBox overlay = new VBox(10, overlayTitle, overlayInfo, resumeButton, restartButton, menuButton);
 
     private final Game game;
     private double initX;
@@ -95,13 +97,14 @@ public class GameView {
         String css = "com/comp2042/views/styling.css";
 
         overlayTitle.setId("overlayTitle");
+        overlayInfo.setId("overlayInfo");
         overlay.setId("overlay");
         overlay.getStylesheets().add(css);
         overlay.setAlignment(Pos.CENTER);
         overlay.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         overlay.setVisible(false);
 
-        scoreLabel = new Label("Score: " + game.getScorePoints());
+        scoreLabel = new Label(hudText());
         scoreLabel.setId("scoreLabel");
         scoreLabel.getStylesheets().add(css);
         scoreLabel.setFont(new Font("Arial", 20));
@@ -139,12 +142,12 @@ public class GameView {
         double widthScale =
                 Screen.getPrimary().getVisualBounds().getWidth() / initX;
 
-        if (fullScreen && !fullsize){
+        if (fullScreen && !fullsize) {
             fullScale = Math.min(heightScale, widthScale);
             gridCanvas.setWidth(initX * fullScale);
             gridCanvas.setHeight(initY * fullScale);
             fullsize = true;
-        }   else if (!fullScreen){
+        } else if (!fullScreen) {
             fullScale = 1;
             gridCanvas.setWidth(initX);
             gridCanvas.setHeight(initY);
@@ -152,15 +155,16 @@ public class GameView {
         }
 
         if (fullScreen) {
-            setLabelSizes(50,35);
-        }   else{
-            setLabelSizes(30, 20);
+            setLabelSizes(50, 30, 35);
+        } else {
+            setLabelSizes(30, 18, 20);
         }
         drawGrid(coin, snake, obstacle);
     }
 
-    private void setLabelSizes(int titleSize, int scoreSize) {
+    private void setLabelSizes(int titleSize, int infoSize, int scoreSize) {
         overlayTitle.setStyle("-fx-font-size: " + titleSize + ";");
+        overlayInfo.setStyle("-fx-font-size: " + infoSize + ";");
         scoreLabel.setStyle("-fx-font-size: " + scoreSize + ";");
     }
 
@@ -286,22 +290,38 @@ public class GameView {
     /**
      * Shows the pause panel with Resume, Restart and Menu.
      */
+
+    /**
+     * Shows the pause panel with Resume, Restart and Menu.
+     */
     public void showPaused() {
-        showOverlay("PAUSED", true);
+        resumeButton.setText("Resume");
+        showOverlay("PAUSED", "", true);
+    }
+
+    /**
+     * Shows the panel that opens a new level, with Play, Restart and Menu.
+     *
+     * @param level the level's number, starting at 1
+     * @param name  the level's name, shown under the number
+     */
+    public void showLevelStart(int level, String name) {
+        resumeButton.setText("Play");
+        showOverlay("LEVEL " + level, name, true);
     }
 
     /**
      * Shows the game-over panel with Restart and Menu.
      */
     public void showGameOver() {
-        showOverlay("GAME OVER", false);
+        showOverlay("GAME OVER", "", false);
     }
 
     /**
      * Shows the win panel with Restart and Menu.
      */
     public void showGameWon() {
-        showOverlay("YOU WON!", false);
+        showOverlay("YOU WON!", "", false);
     }
 
     /**
@@ -311,8 +331,12 @@ public class GameView {
         overlay.setVisible(false);
     }
 
-    private void showOverlay(String title, boolean canResume) {
+    // An empty info string hides the line under the title and its space
+    private void showOverlay(String title, String info, boolean canResume) {
         overlayTitle.setText(title);
+        overlayInfo.setText(info);
+        overlayInfo.setVisible(!info.isEmpty());
+        overlayInfo.setManaged(!info.isEmpty());
         resumeButton.setVisible(canResume);
         resumeButton.setManaged(canResume);
         overlay.setVisible(true);
@@ -327,10 +351,16 @@ public class GameView {
     }
 
     /**
-     * Shows the current points in the score label.
+     * Shows the current points, the level and the coins eaten towards its target in the score label.
      */
     public void updateScoreLabel() {
-        scoreLabel.setText("Score: " + game.getScorePoints());
+        scoreLabel.setText(hudText());
     }
 
+    // For example "Score: 35   Level 2 (4/10)"
+    private String hudText() {
+        return "Score: " + game.getScorePoints()
+                + "   Level " + game.getLevelNumber()
+                + " (" + game.getCoinsEaten() + "/" + game.getLevelTarget() + ")";
+    }
 }

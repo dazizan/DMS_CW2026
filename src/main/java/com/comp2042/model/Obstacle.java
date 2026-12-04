@@ -7,11 +7,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 /**
- * The blocked cells on the board. Silver coins add them in batches; new
- * obstacles never land on the snake, the coin, an existing obstacle, or
- * within two cells of the snake's head.
+ * The blocked cells on the board, the level's walls, stay for the whole level.
+ * The obstacles silver coins add in batches.
+ * New obstacles never land on a wall, the snake, the coin, an existing obstacle, or within two cells of the snake's head.
  */
 public class Obstacle {
+    private final List<Point> walls = new ArrayList<>();
     private final List<Point> obstacles = new ArrayList<>();
     private final int x;
     private final int y;
@@ -47,8 +48,9 @@ public class Obstacle {
         for (int i = 0; i < x; i++) {
             for (int j = 0; j < y; j++) {
                 Point p = new Point(i, j);
-                boolean taken = obstacles.contains(p)
-                || coin.getPos().equals(p)
+                boolean taken = walls.contains(p)
+                        || obstacles.contains(p)
+                        || coin.getPos().equals(p)
                         || body.contains(p)
                         || snake.getHead().equals(p);
                 boolean nearHead = p.distance(snake.getHead()) < 3;
@@ -64,7 +66,8 @@ public class Obstacle {
     }
 
     /**
-     * Places one obstacle on a chosen cell. Tests use it now; level layouts can use it later.
+     * Places on obstacle on a chosen cell, as a silver coin would.
+     * Tests use it
      *
      * @param cell the grid cell to block
      */
@@ -74,18 +77,41 @@ public class Obstacle {
         }
     }
 
-/**
- *  Returns the obstacles as read-only view
- *  Callers can look but not change the list i.e. use {@link #add}, {@link #newObstacles} or {@link #reset}
- *
- * @return read-only list of blocked cells
- */
-public List<Point> getObstacles() {
-    return Collections.unmodifiableList(obstacles);
-}
+    /**
+     * Replaces the walls with a level's walls.
+     *
+     * @param cells the level's wall cells; they are copied
+     */
+    public void setWalls(List<Point> cells) {
+        walls.clear();
+        for (Point cell : cells) {
+            walls.add(new Point(cell));
+        }
+    }
 
     /**
-     * Removes every obstacle, used when a new round starts.
+     * @return true if silver coins have added obstacles since the last reset; walls don't count
+     */
+    public boolean hasAddedObstacles() {
+        return !obstacles.isEmpty();
+    }
+
+    /**
+     * Returns every blocked cell, walls first, as a read-only list.
+     * Callers can look but not change it.
+     * i.e. use {@link #setWalls}, {@link #add}, {@link #newObstacles} or {@link #reset}
+     *
+     * @return read-only list of the walls and the obstacles
+     */
+    public List<Point> getObstacles() {
+        List<Point> all = new ArrayList<>(walls);
+        all.addAll(obstacles);
+        return Collections.unmodifiableList(all);
+    }
+
+    /**
+     * Removes the obstacles silver coins added; the walls stay.
+     * Used when a new round or level starts
      */
     public void reset() {
         obstacles.clear();

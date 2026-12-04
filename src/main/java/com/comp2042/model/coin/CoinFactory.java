@@ -22,9 +22,10 @@ public class CoinFactory {
     }
 
     /**
-     * Creates the next coin. With power-ups on, a roll from 0 to 11 picks
-     * it: 1 gold, 2 rainbow, 3 blue, 4 silver (only while there are no
-     * obstacles), anything else red. With power-ups off it is always red.
+     * Creates the next coin.
+     * With power-ups on, a roll from 0 to 11 picks it: 1 gold, 2 rainbow, 3 blue, 4 silver
+     * (only while no silver coin obstacles are on the board, walls don't count), anything else red.
+     * With power-ups off it is always red
      *
      * @param game     supplies the board size and the power-up setting
      * @param snake    the coin is never placed on the snake
@@ -44,7 +45,7 @@ public class CoinFactory {
             return new RainbowCoin(w, h, snake, obstacle, random);
         } else if (roll == 3) {
             return new BlueCoin(w, h, snake, obstacle, random);
-        } else if (roll == 4 && obstacle.getObstacles().isEmpty()) {
+        } else if (roll == 4 && !obstacle.hasAddedObstacles()) {
             return new SilverCoin(w, h, snake, obstacle, random);
         }
         return new Coin(w, h, snake, obstacle, random);
