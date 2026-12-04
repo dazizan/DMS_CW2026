@@ -20,6 +20,7 @@ public class Game {
     private double speedBonus;
     private boolean powerUp;
     private boolean noBorder;
+    private final Difficulty difficulty;
     private final List<Level> levels;
     private int levelIndex;
 
@@ -50,7 +51,7 @@ public class Game {
      * @throws NullPointerException if difficulty or levels is null
      */
     public Game(int x, int y, boolean powerUp, Difficulty difficulty, List<Level> levels) {
-        Objects.requireNonNull(difficulty, "difficulty");
+        this.difficulty = Objects.requireNonNull(difficulty, "difficulty");
         this.levels = List.copyOf(levels);
         speed = difficulty.getSpeed();
         noBorder = difficulty.isWrapAround();
@@ -251,6 +252,13 @@ public class Game {
      */
     public double getCurrentSpeed() {
         return speed + speedBonus;
+    }
+
+    /**
+     * @return the difficulty this game is played on; high scores are kept per difficulty
+     */
+    public Difficulty getDifficulty() {
+        return difficulty;
     }
 
     /**
