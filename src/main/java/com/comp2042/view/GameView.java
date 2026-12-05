@@ -2,6 +2,7 @@ package com.comp2042.view;
 
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
+import com.comp2042.model.PowerUpTimer;
 import com.comp2042.model.Snake;
 import com.comp2042.model.coin.Coin;
 import javafx.scene.Scene;
@@ -43,6 +44,7 @@ public class GameView {
     private GraphicsContext gc;
 
     private Label scoreLabel;
+    private Label countdownLabel;
 
     // Pause, level, game-over and win panel, drawn over the board
     private final Label overlayTitle = new Label();
@@ -109,6 +111,11 @@ public class GameView {
         scoreLabel.getStylesheets().add(css);
         scoreLabel.setFont(new Font("Arial", 20));
         scoreLabel.setVisible(true);
+
+        countdownLabel = new Label();
+        countdownLabel.setId("countdownLabel");
+        countdownLabel.getStylesheets().add(css);
+        countdownLabel.setVisible(false);
     }
 
     /**
@@ -117,10 +124,10 @@ public class GameView {
      *
      * @param pane the pane at the root of the game scene
      */
-    public void addTo(StackPane pane) {
-        pane.getChildren().addAll(gridCanvas, scoreLabel, overlay);
+    public void addTo(StackPane pane) {        pane.getChildren().addAll(gridCanvas, scoreLabel, countdownLabel, overlay);
         pane.setPadding(new Insets(20));
         StackPane.setAlignment(scoreLabel, Pos.BOTTOM_CENTER);
+        StackPane.setAlignment(countdownLabel, Pos.TOP_CENTER);
     }
 
     /**
@@ -166,6 +173,7 @@ public class GameView {
         overlayTitle.setStyle("-fx-font-size: " + titleSize + ";");
         overlayInfo.setStyle("-fx-font-size: " + infoSize + ";");
         scoreLabel.setStyle("-fx-font-size: " + scoreSize + ";");
+        countdownLabel.setStyle("-fx-font-size: " + scoreSize + ";");
     }
 
     /**
@@ -365,6 +373,18 @@ public class GameView {
      */
     public void updateScoreLabel() {
         scoreLabel.setText(hudText());
+    }
+
+
+    /**
+     * Shows the running power-up and its seconds left at the top of the
+     * board, for example "Speed 4s", or hides the label when none is running.
+     *
+     * @param powerUps the power-up timer to show
+     */
+    public void updateCountdown(PowerUpTimer powerUps) {
+        countdownLabel.setVisible(powerUps.isRunning());
+        countdownLabel.setText(powerUps.getName() + " " + powerUps.getSecondsLeft() + "s");
     }
 
     // For example "Score: 35   Level 2 (4/10)"
