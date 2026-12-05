@@ -5,9 +5,13 @@ package com.comp2042.model;
  * grid, the rotation its sprites need, and which direction reverses it.
  */
 public enum Direction {
+    /** One row up the screen; the sprite is not turned. */
     UP(0, -1, 0),
+    /** One row down the screen; the sprite turns 180 degrees. */
     DOWN(0, 1, 180),
+    /** One column left; the sprite turns 270 degrees. */
     LEFT(-1, 0, 270),
+    /** One column right; the sprite turns 90 degrees. */
     RIGHT(1, 0, 90);
 
     private final int dx;
@@ -20,17 +24,17 @@ public enum Direction {
         this.angle = angle;
     }
 
-    /** @return change in x for one step (-1, 0 or 1) */
+    /** {@return change in x for one step (-1, 0 or 1)} */
     public int getDx() {
         return dx;
     }
 
-    /** @return change in y for one step (-1, 0 or 1); y grows downwards */
+    /** {@return change in y for one step (-1, 0 or 1); y grows downwards} */
     public int getDy() {
         return dy;
     }
 
-    /** @return clockwise rotation in degrees for a sprite drawn facing up */
+    /** {@return clockwise rotation in degrees for a sprite drawn facing up} */
     public int getAngle() {
         return angle;
     }

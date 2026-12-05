@@ -5,8 +5,11 @@ package com.comp2042.model;
  * around the edges instead of dying at a wall.
  */
 public enum Difficulty {
+    /** 8.5 moves a second; the snake wraps around the edges. */
     EASY(8.5, true, "Easy"),
+    /** 8.5 moves a second; hitting a wall ends the game. */
     NORMAL(8.5, false, "Normal"),
+    /** 13 moves a second; hitting a wall ends the game. */
     HARD(13, false, "Hard");
 
     private final double speed;
@@ -19,12 +22,12 @@ public enum Difficulty {
         this.label = label;
     }
 
-    /** @return moves per second */
+    /** {@return moves per second} */
     public double getSpeed() {
         return speed;
     }
 
-    /** @return true if the snake comes out on the other side at a wall */
+    /** {@return true if the snake comes out on the other side at a wall} */
     public boolean isWrapAround() {
         return wrapAround;
 
@@ -32,7 +35,7 @@ public enum Difficulty {
 
 
 /**
- * @return the name shown on the settings button, e.g. "Normal"
+ * {@return the name shown on the settings button, e.g. "Normal"}
  */
 public String getLabel() {
     return label;

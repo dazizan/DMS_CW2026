@@ -42,8 +42,9 @@ public class HighScoreStore {
     }
 
     /**
+     * {@return the best score for a difficulty, or 0 if none has been saved}
+     *
      * @param difficulty the difficulty to look up
-     * @return the best score for it, or 0 if none has been saved
      */
     public int getBest(Difficulty difficulty) {
         return best.getOrDefault(difficulty, 0);

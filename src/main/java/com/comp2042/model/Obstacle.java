@@ -90,7 +90,7 @@ public class Obstacle {
     }
 
     /**
-     * @return true if silver coins have added obstacles since the last reset; walls don't count
+     * {@return true if silver coins have added obstacles since the last reset; walls don't count}
      */
     public boolean hasAddedObstacles() {
         return !obstacles.isEmpty();

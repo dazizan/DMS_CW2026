@@ -131,28 +131,28 @@ public class Snake {
     }
 
     /**
-     * @return true if the head is on one of the body's cells
+     * {@return true if the head is on one of the body's cells}
      */
     public boolean hitSelf() {
         return body.contains(head);
     }
 
     /**
-     * @return a copy of the body cells, tail first; changing it doesn't move the snake
+     * {@return a copy of the body cells, tail first; changing it doesn't move the snake}
      */
     public ArrayList<Point> getBody() {
         return new ArrayList<>(body);
     }
 
     /**
-     * @return a copy of the head's cell
+     * {@return a copy of the head's cell}
      */
     public Point getHead() {
         return new Point(head);
     }
 
     /**
-     * @return true once the snake has crashed
+     * {@return true once the snake has crashed}
      */
     public boolean getDead() {
         return dead;
@@ -168,7 +168,7 @@ public class Snake {
     }
 
     /**
-     * @return the direction of the last move
+     * {@return the direction of the last move}
      */
     public Direction getDirection() {
         return direction;

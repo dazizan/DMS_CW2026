@@ -91,7 +91,7 @@ public class ViewManager {
     }
 
     /**
-     * @return true if the main menu is zoomed in, that is fullscreen
+     * {@return true if the main menu is zoomed in, that is fullscreen}
      */
     public boolean isMenuZoomedIn() {
         return primaryStage.isFullScreen();
@@ -135,7 +135,7 @@ public class ViewManager {
 
 
     /**
-     * @return the game window, or null before {@link #initGameStage()} is called
+     * {@return the game window, or null before {@link #initGameStage()} is called}
      */
     public Stage getGameStage() {
         return gameStage;

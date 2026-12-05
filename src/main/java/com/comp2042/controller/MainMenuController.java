@@ -65,6 +65,12 @@ public class MainMenuController {
     private ViewManager viewManager = Main.getViewManager();
 
     /**
+     * Creates the controller. FXMLLoader calls this itself when it loads MainMenu.fxml.
+     */
+    public MainMenuController() {
+    }
+
+    /**
      * Called by FXMLLoader once the buttons and labels are injected. Shows
      * the saved best score for the starting difficulty.
      */

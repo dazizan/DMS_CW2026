@@ -35,7 +35,7 @@ public class PoisonCoin extends Coin {
     }
 
     /**
-     * @return -10: eating it costs points
+     * {@return -10: eating it costs points}
      */
     @Override
     public int getPoints() {
