@@ -39,30 +39,30 @@ public class Snake {
 
     /**
      * Moves the head one cell. At a wall the snake wraps or dies; it also
-     * dies on an obstacle, checked after any wrap (bug B3), or on its own
-     * body. The body grows by one here, and ateCoin trims it again when no
-     * coin was eaten.
+     * dies on an obstacle, checked after any wrap, or on its own body.
+     * The body grows by one here, and ateCoin trims it again when no coin was eaten.
+     * A crash into a wall or an obstacle leaves the whole snake where it was
      *
      * @param dir direction to move in
      */
     public void move(Direction dir) {
         body.add(new Point(head));
         Point previous = new Point(head);
-        direction = dir;
         head.translate(dir.getDx(), dir.getDy());
 
         if (borderControl()) {
             if (ignoreBorders || noBorder) {
                 head.setLocation(Math.floorMod(head.x, gx), Math.floorMod(head.y, gy));
             } else {
-                head.setLocation(previous);
-                dead = true;
+                crash(previous);
+                return;
             }
         }
-        if (!dead && obstacle.getObstacles().contains(head)) {
-            head.setLocation(previous);
-            dead = true;
+        if (obstacle.getObstacles().contains(head)) {
+            crash(previous);
+            return;
         }
+        direction = dir;
 
         if (body.size() > 4 && hitSelf() && !body.get(0).equals(head)) {
             dead = true;
@@ -70,7 +70,14 @@ public class Snake {
     }
 
 
-
+    // Puts the head back on the cell it came from and takes off the body
+    // cell that move() added for this step.
+    // Left on, that cell is the head's own cell, so a body sprite is drawn under the head
+    private void crash(Point previous) {
+        head.setLocation(previous);
+        body.remove(body.size() - 1);
+        dead = true;
+    }
 
     /**
      * Returns the rotation for a straight body sprite.

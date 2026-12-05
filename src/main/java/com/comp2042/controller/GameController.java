@@ -106,9 +106,7 @@ public class GameController {
             tickPowerUp(elapsed);
             keyPressed = false;
 
-            if (!snake.getDead() || snake.hitSelf()) {
-                gameView.drawGrid(coin, snake, obstacle);
-            }
+            gameView.drawGrid(coin, snake, obstacle);
             gameView.updateScoreLabel();
 
             if (snake.getDead()) {
