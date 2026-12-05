@@ -6,9 +6,11 @@ import com.comp2042.model.GameContext;
 import java.util.Random;
 
 /**
- * Blue coin: worth 5 points, and lets the snake pass through walls until it eats the next coin
+ * Blue coin: worth 5 points, and lets the snake pass through the edges of the board for 5 seconds
  */
 public class BlueCoin extends Coin {
+
+    private static final double DURATION = 5;
 
     /**
      * Places a blue coin on a random free cell.
@@ -30,12 +32,30 @@ public class BlueCoin extends Coin {
     }
 
     /**
-     * Scores 5 points and lets the snake pass through walls until the next coin
+     * Scores 5 points and lets the snake pass through the edges for 5 seconds
      */
     @Override
     public void applyEffect(GameContext ctx) {
         super.applyEffect(ctx);
         ctx.snake().ignoreBorders(true);
+    }
+
+    @Override
+    public double getDuration() {
+        return DURATION;
+    }
+
+    @Override
+    public String getEffectName() {
+        return "Wrap";
+    }
+
+    /**
+     * Makes the edges of the board deadly again
+     */
+    @Override
+    public void endEffect(GameContext ctx) {
+        ctx.snake().ignoreBorders(false);
     }
 
     @Override

@@ -71,8 +71,35 @@ public class Coin {
         ctx.game().addPoints(getPoints());
     }
 
+
     /**
-     * Names the sprite the view should draw for this coin.
+     * Returns how long this coin's effect lasts.
+     * A plain coin's effect is over once it is eaten, so it returns 0
+     *
+     * @return seconds the effect lasts, or 0 for no lasting effect
+     */
+    public double getDuration() {
+        return 0;
+    }
+
+    /**
+     * @return the name shown in the countdown, e.g. "Speed"; empty for a coin with no lasting effect
+     */
+    public String getEffectName() {
+        return "";
+    }
+
+    /**
+     * Undoes this coin's lasting effect when its time runs out or another power-up replaces it.
+     * A plain coin has nothing to undo.
+     *
+     * @param ctx the game state the effect changed
+     */
+    public void endEffect(GameContext ctx) {
+    }
+
+    /**
+     * Names the sprite the view should draw for this coin
      *
      * @return file name of the sprite in the res folder
      */
