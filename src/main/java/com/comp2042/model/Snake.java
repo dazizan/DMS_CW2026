@@ -107,6 +107,23 @@ public class Snake {
     }
 
     /**
+     * Cuts up to the given number of cells off the tail,
+     * always keeping at least one body cell behind the head.
+     * Used by the poison coin.
+     *
+     * @param cells how many tail cells to cut
+     * @return how many were cut
+     */
+    public int shrink(int cells) {
+        int cut = 0;
+        while (cut < cells && body.size() > 1) {
+            body.remove(0);
+            cut++;
+        }
+        return cut;
+    }
+
+    /**
      * @return true if the head is on one of the body's cells
      */
     public boolean hitSelf() {

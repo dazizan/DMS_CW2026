@@ -35,6 +35,7 @@ public class GameController {
     private final HighScoreStore highScores;
     private final Random random = new Random();
     private final CoinFactory coinFactory = new CoinFactory(random);
+    private final PowerUpTimer powerUps = new PowerUpTimer();
 
     private Direction direction = Direction.LEFT;
     private Direction lastDirection = Direction.LEFT;
@@ -72,11 +73,18 @@ public class GameController {
         if (snake.getDead()) {
             return;
         } else {
+
+            // One tick lasts 1 / speed seconds
+            // Reads it before a coin changes the speed
+            double elapsed = 1 / game.getCurrentSpeed();
+
             snake.move(direction);
 
             if (!snake.getDead() && snake.ateCoin(coin.getPos())) {
                 powerCoin();
-                game.incScore();
+                if (coin.countsTowardTarget()) {
+                    game.incScore();
+                }
                 if (game.gameWon()) {
                     gameView.drawGrid(coin, snake, obstacle);
                     gameView.updateScoreLabel();
@@ -88,7 +96,14 @@ public class GameController {
                     return;
                 }
                 coin = coinFactory.create(game, snake, obstacle);
+            } else if (!snake.getDead()) {
+                // A poison coin left alone long enough turns into a red coin
+                coin.age(elapsed);
+                if (coin.isExpired()) {
+                    coin = coinFactory.createRedCoin(game, snake, obstacle);
+                }
             }
+            tickPowerUp(elapsed);
             keyPressed = false;
 
             if (!snake.getDead() || snake.hitSelf()) {
@@ -196,6 +211,8 @@ public class GameController {
             private void newBoard() {
                 animation.jumpTo(Duration.ZERO);
                 animation.stop();
+                powerUps.stop(context());
+                gameView.updateCountdown(powerUps);
 
                 obstacle.reset();
                 obstacle.setWalls(game.getWalls());
@@ -227,6 +244,8 @@ public class GameController {
     // difficulty, and shows the win or game-over panel with the best score
     private void endGame(boolean won) {
         animation.stop();
+        powerUps.stop(context());
+        gameView.updateCountdown(powerUps);
         Difficulty difficulty = game.getDifficulty();
         boolean newBest = highScores.submit(difficulty, game.getScorePoints());
         int best = highScores.getBest(difficulty);
@@ -255,12 +274,29 @@ public class GameController {
         Main.getViewManager().showMainMenu(zoomedIn);
     }
 
+    // A coin with a lasting effect (rainbow, blue) replaces any power-up
+    // still running and starts its countdown; a red coin leaves it running
     private void powerCoin() {
-    // Eating any coin first ends the previous coin's power-up
-        game.setSpeedBonus(0);
-        snake.ignoreBorders(false);
-        coin.applyEffect(new GameContext(game, snake, obstacle, random));
+        GameContext ctx = context();
+        if (coin.getDuration() > 0) {
+            powerUps.start(coin, ctx);
+        }
+        coin.applyEffect(ctx);
         animation.setRate(game.getCurrentSpeed());
         coinSound.play();
     }
+
+    // Counts the power-up down by one tick. When it runs out its effect
+    // ends, so the timeline's speed is set again in case it was a rainbow coin
+    private void tickPowerUp(double elapsed) {
+        if (powerUps.tick(elapsed, context())) {
+            animation.setRate(game.getCurrentSpeed());
+        }
+        gameView.updateCountdown(powerUps);
+    }
+
+    private GameContext context() {
+        return new GameContext(game, snake, obstacle, random);
+    }
+
 }
