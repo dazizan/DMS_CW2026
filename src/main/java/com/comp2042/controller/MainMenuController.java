@@ -110,7 +110,7 @@ public class MainMenuController {
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacle, new Random());
 
-        GameView gameView = new GameView(game);
+        GameView gameView = new GameView(game, skinChoice.get());
         GameController controller = new GameController(snake, coin, game, gameView, obstacle, gameStage, highScores);
 
         StackPane gamePane = new StackPane();

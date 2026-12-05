@@ -3,6 +3,7 @@ package com.comp2042.view;
 import com.comp2042.model.Game;
 import com.comp2042.model.Obstacle;
 import com.comp2042.model.PowerUpTimer;
+import com.comp2042.model.Skin;
 import com.comp2042.model.Snake;
 import com.comp2042.model.coin.Coin;
 import javafx.scene.Scene;
@@ -35,10 +36,11 @@ public class GameView {
     private static final Color BACKGROUND = Color.web("feffe4");
     private static final Color OBSTACLE_COLOR = Color.BLACK;
 
-    private final Image headSprite = Assets.sprite("snakehead.png");
-    private final Image bodySprite = Assets.sprite("snakebody.png");
-    private final Image turnSprite = Assets.sprite("snaketurnleft.png");
-    private final Image tailSprite = Assets.sprite("snaketail.png");
+    // The chosen skin's sprites, picked once when the game opens
+    private final Image headSprite;
+    private final Image bodySprite;
+    private final Image turnSprite;
+    private final Image tailSprite;
 
     private Canvas gridCanvas;
     private GraphicsContext gc;
@@ -62,14 +64,18 @@ public class GameView {
     private int[][] turnArray;
 
     /**
-     * Creates the view for one game.
+     * Creates the view for one game, drawing the snake in the given skin.
      *
      * @param game supplies the board size and the cell size
+     * @param skin the snake's colours; it stays the same through Restart
      */
-    public GameView(Game game) {
-
+    public GameView(Game game, Skin skin) {
         this.game = game;
         this.turnArray = new int[game.getWidth()][game.getHeight()];
+        headSprite = Assets.sprite(skin.getHeadSprite());
+        bodySprite = Assets.sprite(skin.getBodySprite());
+        turnSprite = Assets.sprite(skin.getTurnSprite());
+        tailSprite = Assets.sprite(skin.getTailSprite());
     }
 
     /**
