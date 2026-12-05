@@ -52,7 +52,7 @@ class CoinFactoryTest {
 
     @ParameterizedTest(name = "roll {0} gives a {1}")
     @CsvSource({"0, Coin", "1, GoldCoin", "2, RainbowCoin", "3, BlueCoin",
-            "4, SilverCoin", "5, Coin", "11, Coin"})
+            "4, SilverCoin", "5, PoisonCoin", "11, Coin"})
     void rollPicksCoinType(int roll, String expectedClass) {
         assertEquals(expectedClass, createWithRoll(roll, true).getClass().getSimpleName());
     }
@@ -86,7 +86,7 @@ class CoinFactoryTest {
     }
 
     @ParameterizedTest(name = "power-ups off, roll {0}: red coin")
-    @ValueSource(ints = {1, 2, 3, 4})
+    @ValueSource(ints = {1, 2, 3, 4, 5})
     void powerUpsOffGivesOnlyRedCoins(int roll) {
         assertEquals(Coin.class, createWithRoll(roll, false).getClass());
     }

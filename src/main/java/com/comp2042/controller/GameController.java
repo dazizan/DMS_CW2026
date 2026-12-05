@@ -82,7 +82,9 @@ public class GameController {
 
             if (!snake.getDead() && snake.ateCoin(coin.getPos())) {
                 powerCoin();
-                game.incScore();
+                if (coin.countsTowardTarget()) {
+                    game.incScore();
+                }
                 if (game.gameWon()) {
                     gameView.drawGrid(coin, snake, obstacle);
                     gameView.updateScoreLabel();
@@ -94,6 +96,12 @@ public class GameController {
                     return;
                 }
                 coin = coinFactory.create(game, snake, obstacle);
+            } else if (!snake.getDead()) {
+                // A poison coin left alone long enough turns into a red coin
+                coin.age(elapsed);
+                if (coin.isExpired()) {
+                    coin = coinFactory.createRedCoin(game, snake, obstacle);
+                }
             }
             tickPowerUp(elapsed);
             keyPressed = false;

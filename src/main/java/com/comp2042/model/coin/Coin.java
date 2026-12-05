@@ -98,6 +98,32 @@ public class Coin {
     public void endEffect(GameContext ctx) {
     }
 
+
+    /**
+     * @return true if eating this coin counts towards the level's target.
+     * Only the poison coin doesn't
+     */
+    public boolean countsTowardTarget() {
+        return true;
+    }
+
+    /**
+     * Adds to the time this coin has been on the board.
+     * Only coins that disappear by themselves, like the poison coin, keep track of it
+     *
+     * @param seconds time since the last tick
+     */
+    public void age(double seconds) {
+    }
+
+    /**
+     * @return true once this coin has been on the board too long and should be replaced.
+     * Never for a plain coin
+     */
+    public boolean isExpired() {
+        return false;
+    }
+
     /**
      * Names the sprite the view should draw for this coin
      *

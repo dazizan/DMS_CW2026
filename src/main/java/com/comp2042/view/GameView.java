@@ -190,6 +190,7 @@ public class GameView {
         gc.drawImage(Assets.sprite(coin.getSpriteName()), (coin.getPos().x * game.getMultiplier()) * fullScale, (coin.getPos().y * game.getMultiplier()) * fullScale, game.getMultiplier() * fullScale - 3 * fullScale, game.getMultiplier() * fullScale - 3 * fullScale);
 
         List<Point> body = snake.getBody();
+        forgetOldTurns(body, snake.getHead());
         for (int i = 0; i < body.size(); i++) {
             drawBody(snake, body, i);
         }
@@ -199,6 +200,20 @@ public class GameView {
         gc.setFill(OBSTACLE_COLOR);
         for (Point point : obstacle.getObstacles()) {
             gc.fillRect(point.x * game.getMultiplier() * fullScale, point.y * game.getMultiplier() * fullScale, game.getMultiplier() * fullScale, game.getMultiplier() * fullScale);
+        }
+    }
+
+    // Clears corners on cells the snake no longer covers. A poison coin cuts
+    // several tail cells at once, and their corners would otherwise be drawn
+    // again when the snake next passes over those cells
+    private void forgetOldTurns(List<Point> body, Point head) {
+        for (int x = 0; x < turnArray.length; x++) {
+            for (int y = 0; y < turnArray[x].length; y++) {
+                Point cell = new Point(x, y);
+                if (turnArray[x][y] != 0 && !cell.equals(head) && !body.contains(cell)) {
+                    turnArray[x][y] = 0;
+                }
+            }
         }
     }
 
