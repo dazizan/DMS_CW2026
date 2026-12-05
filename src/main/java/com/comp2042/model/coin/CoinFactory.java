@@ -24,7 +24,8 @@ public class CoinFactory {
     /**
      * Creates the next coin.
      * With power-ups on, a roll from 0 to 11 picks it: 1 gold, 2 rainbow, 3 blue, 4 silver
-     * (only while no silver coin obstacles are on the board, walls don't count), anything else red.
+     * (only while no silver coin obstacles are on the board,
+     * walls don't count), 5 poison, anything else red.
      * With power-ups off it is always red
      *
      * @param game     supplies the board size and the power-up setting
@@ -47,6 +48,8 @@ public class CoinFactory {
             return new BlueCoin(w, h, snake, obstacle, random);
         } else if (roll == 4 && !obstacle.hasAddedObstacles()) {
             return new SilverCoin(w, h, snake, obstacle, random);
+        } else if (roll == 5) {
+            return new PoisonCoin(w, h, snake, obstacle, random);
         }
         return new Coin(w, h, snake, obstacle, random);
     }
