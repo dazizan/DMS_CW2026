@@ -12,6 +12,7 @@ import java.util.Random;
 public class RainbowCoin extends Coin {
 
     private static final double SPEED_BONUS = 5;
+    private static final double DURATION = 5;
 
     /**
      * Places a rainbow coin on a random free cell.
@@ -39,6 +40,24 @@ public class RainbowCoin extends Coin {
     public void applyEffect(GameContext ctx) {
         super.applyEffect(ctx);
         ctx.game().setSpeedBonus(SPEED_BONUS);
+    }
+
+    @Override
+    public double getDuration() {
+        return DURATION;
+    }
+
+    @Override
+    public String getEffectName() {
+        return "Speed";
+    }
+
+    /**
+     * Takes the extra speed away again
+     */
+    @Override
+    public void endEffect(GameContext ctx) {
+        ctx.game().setSpeedBonus(0);
     }
 
     @Override
