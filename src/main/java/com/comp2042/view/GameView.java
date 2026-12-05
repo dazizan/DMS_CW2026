@@ -231,12 +231,11 @@ public class GameView {
         Point point = body.get(index);
         Image sprite;
         double angle;
-        if (body.size() <= 1) {
+        if (index == 0) {
+            // In front of the tail is the next body cell, or the head when the body is a single cell
+            Point next = body.size() > 1 ? body.get(1) : snake.getHead();
             sprite = tailSprite;
-            angle = snake.getDirection().getAngle();
-        } else if (index == 0) {
-            sprite = tailSprite;
-            angle = tailAngle(body.get(0), body.get(1));
+            angle = tailAngle(point, next);
         } else if (turnArray[point.x][point.y] != 0) {
             sprite = turnSprite;
             angle = 90 * turnArray[point.x][point.y];
@@ -251,13 +250,23 @@ public class GameView {
         drawSprite(sprite, angle, point);
     }
 
-    // The tail sprite points away from the segment in front of it
+    // The tail sprite points away from the segment in front of it. Across a
+    // wrapped edge that segment is on the far side of the board, so a gap of
+    // more than one cell means it is really one step the other way
     private static int tailAngle(Point tail, Point next) {
-        if (next.x == tail.x && next.y == tail.y - 1) {
+        int dx = Integer.signum(next.x - tail.x);
+        int dy = Integer.signum(next.y - tail.y);
+        if (Math.abs(next.x - tail.x) > 1) {
+            dx = -dx;
+        }
+        if (Math.abs(next.y - tail.y) > 1) {
+            dy = -dy;
+        }
+        if (dy == -1) {
             return 0;
-        } else if (next.x == tail.x && next.y == tail.y + 1) {
+        } else if (dy == 1) {
             return 180;
-        } else if (next.x == tail.x - 1 && next.y == tail.y) {
+        } else if (dx == -1) {
             return 270;
         }
         return 90;
