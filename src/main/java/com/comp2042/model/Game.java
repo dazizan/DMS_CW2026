@@ -67,22 +67,22 @@ public class Game {
     }
 
     /**
-     * @return true once the board is full, or once the last level's target is reached
+     * {@return true once the board is full, or once the last level's target is reached}
      */
     public boolean gameWon() {
         return coinsEaten == maxScore || (isLevelComplete() && !hasNextLevel());
     }
 
     /**
-     * @return true once the coins eaten on this level reach its target.
-     * Always false with no levels
+     * {@return true once the coins eaten on this level reach its target}
+     * Always false with no levels.
      */
     public boolean isLevelComplete() {
         return !levels.isEmpty() && coinsEaten >= levels.get(levelIndex).target();
     }
 
     /**
-     * @return true if another level follows this one
+     * {@return true if another level follows this one}
      */
     public boolean hasNextLevel() {
         return levelIndex + 1 < levels.size();
@@ -106,36 +106,36 @@ public class Game {
     }
 
     /**
-     * @return the current level's number, starting at 1
+     * {@return the current level's number, starting at 1}
      */
     public int getLevelNumber() {
         return levelIndex + 1;
     }
 
     /**
-     * @return the current level's name, or an empty string with no levels
+     * {@return the current level's name, or an empty string with no levels}
      */
     public String getLevelName() {
         return levels.isEmpty() ? "" : levels.get(levelIndex).name();
     }
 
     /**
-     * @return coins needed to finish this level, or to fill the board with no levels
+     * {@return coins needed to finish this level, or to fill the board with no levels}
      */
     public int getLevelTarget() {
         return levels.isEmpty() ? maxScore : levels.get(levelIndex).target();
     }
 
     /**
-     * @return coins eaten on this level so far
+     * {@return coins eaten on this level so far}
      */
     public int getCoinsEaten() {
         return coinsEaten;
     }
 
     /**
-     * @return the current level's wall cells.
-     * Empty with no levels
+     * {@return the current level's wall cells}
+     * Empty with no levels.
      */
     public List<Point> getWalls() {
         return levels.isEmpty() ? List.of() : levels.get(levelIndex).walls();
@@ -164,14 +164,14 @@ public class Game {
     }
 
     /**
-     * @return grid width in cells
+     * {@return grid width in cells}
      */
     public int getWidth() {
         return width;
     }
 
     /**
-     * @return grid height in cells
+     * {@return grid height in cells}
      */
     public int getHeight() {
         return height;
@@ -200,7 +200,7 @@ public class Game {
     }
 
     /**
-     * @return size of one grid cell in pixels: 20, or 10 on boards taller than 50 rows
+     * {@return size of one grid cell in pixels: 20, or 10 on boards taller than 50 rows}
      */
     public double getMultiplier() {
         return multiplier;
@@ -216,21 +216,21 @@ public class Game {
     }
 
     /**
-     * @return points shown on screen
+     * {@return points shown on screen}
      */
     public int getScorePoints() {
         return points;
     }
 
     /**
-     * @return true if power-up coins can spawn
+     * {@return true if power-up coins can spawn}
      */
     public boolean isPowerUp() {
         return powerUp;
     }
 
     /**
-     * @return moves per second for this difficulty
+     * {@return moves per second for this difficulty}
      */
     public double getSpeed() {
         return speed;
@@ -255,14 +255,14 @@ public class Game {
     }
 
     /**
-     * @return the difficulty this game is played on; high scores are kept per difficulty
+     * {@return the difficulty this game is played on; high scores are kept per difficulty}
      */
     public Difficulty getDifficulty() {
         return difficulty;
     }
 
     /**
-     * @return true if the snake wraps around the edges instead of dying at a wall
+     * {@return true if the snake wraps around the edges instead of dying at a wall}
      */
     public boolean isNoBorder() {
         return noBorder;

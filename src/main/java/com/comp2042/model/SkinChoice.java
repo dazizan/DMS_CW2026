@@ -46,7 +46,7 @@ public class SkinChoice {
     }
 
     /**
-     * @return the picked skin, or green if it is locked
+     * {@return the picked skin, or green if it is locked}
      */
     public Skin get() {
         return skin.isUnlocked(scores) ? skin : Skin.GREEN;

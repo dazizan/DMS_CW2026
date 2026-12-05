@@ -47,14 +47,14 @@ public class Coin {
         }
 
     /**
-     * @return a copy of the coin's cell
+     * {@return a copy of the coin's cell}
      */
     public Point getPos() {
         return new Point(pos);
     }
 
     /**
-     * @return points scored for eating this coin
+     * {@return points scored for eating this coin}
      */
     public int getPoints() {
         int points = 5;
@@ -83,7 +83,7 @@ public class Coin {
     }
 
     /**
-     * @return the name shown in the countdown, e.g. "Speed"; empty for a coin with no lasting effect
+     * {@return the name shown in the countdown, e.g. "Speed"; empty for a coin with no lasting effect}
      */
     public String getEffectName() {
         return "";
@@ -100,8 +100,8 @@ public class Coin {
 
 
     /**
-     * @return true if eating this coin counts towards the level's target.
-     * Only the poison coin doesn't
+     * {@return true if eating this coin counts towards the level's target}
+     * Only the poison coin doesn't.
      */
     public boolean countsTowardTarget() {
         return true;
@@ -117,8 +117,8 @@ public class Coin {
     }
 
     /**
-     * @return true once this coin has been on the board too long and should be replaced.
-     * Never for a plain coin
+     * {@return true once this coin has been on the board too long and should be replaced}
+     * Never for a plain coin.
      */
     public boolean isExpired() {
         return false;

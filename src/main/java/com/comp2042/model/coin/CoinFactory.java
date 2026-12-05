@@ -15,6 +15,8 @@ public class CoinFactory {
     private final Random random;
 
     /**
+     * Creates a factory that draws every coin's type and cell from one Random.
+     *
      * @param random source of random numbers for coin type and position
      */
     public CoinFactory(Random random) {

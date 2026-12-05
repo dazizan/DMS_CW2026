@@ -14,6 +14,12 @@ public class PowerUpTimer {
     private double secondsLeft;
 
     /**
+     * Creates a timer with no power-up running.
+     */
+    public PowerUpTimer() {
+    }
+
+    /**
      * Starts timing a coin's lasting effect, first ending any power-up that is still running.
      * Call it before the coin applies its effect.
      *
@@ -61,21 +67,21 @@ public class PowerUpTimer {
     }
 
     /**
-     * @return true while a power-up is running
+     * {@return true while a power-up is running}
      */
     public boolean isRunning() {
         return active != null;
     }
 
     /**
-     * @return the running power-up's name, e.g. "Speed", or an empty string when none is running
+     * {@return the running power-up's name, e.g. "Speed", or an empty string when none is running}
      */
     public String getName() {
         return active == null ? "" : active.getEffectName();
     }
 
     /**
-     * @return whole seconds left, rounded up so the countdown shows 1 until the end; 0 when none is running
+     * {@return whole seconds left, rounded up so the countdown shows 1 until the end; 0 when none is running}
      */
     public int getSecondsLeft() {
         return (int) Math.ceil(secondsLeft);

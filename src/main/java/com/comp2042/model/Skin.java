@@ -7,11 +7,17 @@ package com.comp2042.model;
  * to earn.
  */
 public enum Skin {
+    /** The starting skin, always unlocked. */
     GREEN("Green", "", Difficulty.EASY, 0),
+    /** Unlocked by a best of 100 on Normal or Hard. */
     BLUE("Blue", "_blue", Difficulty.NORMAL, 100),
+    /** Unlocked by a best of 150 on Normal or Hard. */
     PURPLE("Purple", "_purple", Difficulty.NORMAL, 150),
+    /** Unlocked by a best of 150 on Hard. */
     RED("Red", "_red", Difficulty.HARD, 150),
+    /** Unlocked by a best of 200 on Hard. */
     BLACK("Black", "_black", Difficulty.HARD, 200),
+    /** Unlocked by a best of 250 on Hard. */
     GOLD("Gold", "_gold", Difficulty.HARD, 250);
 
     private final String label;
@@ -27,21 +33,21 @@ public enum Skin {
     }
 
     /**
-     * @return the name shown on the Skins screen, e.g. "Gold"
+     * {@return the name shown on the Skins screen, e.g. "Gold"}
      */
     public String getLabel() {
         return label;
     }
 
     /**
-     * @return the easiest difficulty whose best score counts towards this skin
+     * {@return the easiest difficulty whose best score counts towards this skin}
      */
     public Difficulty getDifficulty() {
         return difficulty;
     }
 
     /**
-     * @return the best score needed to unlock this skin; 0 for green
+     * {@return the best score needed to unlock this skin; 0 for green}
      */
     public int getScore() {
         return score;
@@ -65,15 +71,16 @@ public enum Skin {
     }
 
     /**
+     * {@return true if the player may choose this skin} Always true for green.
+     *
      * @param scores the saved best scores
-     * @return true if the player may choose this skin. Always true for green
      */
     public boolean isUnlocked(HighScoreStore scores) {
         return bestTowards(scores) >= score;
     }
 
     /**
-     * @return what unlocks this skin, e.g. "Score 125 on Normal or harder"
+     * {@return what unlocks this skin, e.g. "Score 125 on Normal or harder"}
      */
     public String getRequirement() {
         if (score == 0) {
@@ -105,28 +112,28 @@ public enum Skin {
     }
 
     /**
-     * @return file name of this skin's head sprite, e.g. "snakehead_gold.png"
+     * {@return file name of this skin's head sprite, e.g. "snakehead_gold.png"}
      */
     public String getHeadSprite() {
         return sprite("snakehead");
     }
 
     /**
-     * @return file name of this skin's straight body sprite
+     * {@return file name of this skin's straight body sprite}
      */
     public String getBodySprite() {
         return sprite("snakebody");
     }
 
     /**
-     * @return file name of this skin's corner sprite
+     * {@return file name of this skin's corner sprite}
      */
     public String getTurnSprite() {
         return sprite("snaketurnleft");
     }
 
     /**
-     * @return file name of this skin's tail sprite
+     * {@return file name of this skin's tail sprite}
      */
     public String getTailSprite() {
         return sprite("snaketail");

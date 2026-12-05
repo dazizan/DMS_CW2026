@@ -6,6 +6,11 @@ package com.comp2042;
  * it, so this class simply calls {@link Main#main(String[])}.
  */
 public class Launcher{
+
+    // Only main is used, so nothing ever needs a Launcher object
+    private Launcher() {
+    }
+
     /**
      * Starts the game by calling {@link Main#main(String[])}.
      *
