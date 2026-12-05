@@ -5,15 +5,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-
 import java.awt.Point;
-
+import java.util.List;
 import static com.comp2042.model.Direction.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for {@link Snake}: moving, growing, wrapping and every way to
- * die (regression tests for bug B3).
+ * Unit tests for {@link Snake}: moving, growing, wrapping and every way to die
  */
 class SnakeTest {
 
@@ -120,5 +118,40 @@ class SnakeTest {
         Snake snake = newSnake(false);
         moveAll(snake, LEFT, LEFT, UP, RIGHT, DOWN);
         assertTrue(snake.getDead());
+    }
+
+    @Test
+    @DisplayName("A wall crash leaves no body cell under the head")
+    void wallCrashLeavesBody() {
+        Snake snake = newSnake(false);
+        moveAll(snake, LEFT, LEFT);                         // head (0, 2), against the wall
+        List<Point> before = snake.getBody();
+        snake.move(LEFT);
+        assertTrue(snake.getDead());
+        assertEquals(before, snake.getBody());
+        assertFalse(snake.hitSelf());
+    }
+
+    @Test
+    @DisplayName("An obstacle crash leaves no body cell under the head")
+    void obstacleCrashLeavesBody() {
+        obstacle.add(new Point(1, 2));
+        Snake snake = newSnake(false);
+        List<Point> before = snake.getBody();               // just the tail, (3, 2)
+        snake.move(LEFT);
+        assertTrue(snake.getDead());
+        assertEquals(before, snake.getBody());
+        assertFalse(snake.hitSelf());
+    }
+
+    @Test
+    @DisplayName("Turning into an obstacle leaves the head facing the old way")
+    void turnIntoObstacleKeepsDirection() {
+        obstacle.add(new Point(1, 3));
+        Snake snake = newSnake(false);
+        snake.move(DOWN);                                   // head (2, 3), facing down
+        snake.move(LEFT);                                   // into the obstacle
+        assertTrue(snake.getDead());
+        assertEquals(DOWN, snake.getDirection());
     }
 }
