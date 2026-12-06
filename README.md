@@ -95,11 +95,13 @@ Every class has Javadoc, and PR #35 cleared the last Javadoc warnings. `Design.p
 
 ## Implemented but not working properly
 
-Two things don't behave the way you might expect.
+Three things don't behave the way you might expect.
 
 The silver coin's lower win target hardly matters any more. Since levels went in, each level ends after 10 to 15 coins. The target the silver coin lowers is the number of free cells on the board (398 on Open field), so you finish the level long before it comes into play. The obstacles still appear and the target still drops by the right amount (`GameTest` checks it).
 
 The jar only runs on the kind of system that built it. `./mvnw clean package` bundles the JavaFX native libraries for the machine doing the build. I built mine on macOS, so it won't start on Windows or Linux. Build it on the machine you want to run it on, or use `javafx:run`.
+
+High scores and unlocked skins belong to the user account, not to the copy of the game. `HighScoreStore` and `SkinChoice` save to `.dms-snake-highscores.properties` and `.dms-snake-skin.properties` in the home folder, outside the project. Unzipping a fresh copy, cloning the repository again or moving the folder doesn't reset anything: the new copy reads the same files and starts with the old best scores and skins already unlocked. A marker testing the skins on an account where someone already played won't see them locked. To start fresh, delete both files from the home folder. Saving them inside the project folder, or adding a "Reset progress" button to Settings, would fix this.
 
 ## Features not implemented
 
